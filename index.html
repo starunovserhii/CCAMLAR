@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>CCAMLR Observer — Antarctic Training</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CCAMLR">
+<meta name="theme-color" content="#051C2C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   DESIGN TOKENS — Antarctic Deep Ocean
+═══════════════════════════════════════ */
+:root {
+  --ink:       #051C2C;
+  --deep:      #0A2D45;
+  --ocean:     #0E6BA8;
+  --glacier:   #48CAE4;
+  --ice:       #E8F4FD;
+  --snow:      #F4F8FB;
+  --card:      #FFFFFF;
+  --text:      #051C2C;
+  --muted:     #5A7A8A;
+  --border:    #C8DCE8;
+  --green:     #1A6B3A;
+  --green-l:   #E6F4EC;
+  --red:       #9B1C1C;
+  --red-l:     #FEF2F2;
+  --orange:    #C05621;
+  --orange-l:  #FFF7ED;
+  --purple:    #5B21B6;
+  --gold:      #B45309;
+  --gold-l:    #FFFBEB;
+  --shadow-sm: 0 1px 3px rgba(5,28,44,.08);
+  --shadow:    0 4px 20px rgba(5,28,44,.10);
+  --shadow-lg: 0 12px 40px rgba(5,28,44,.16);
+  --radius:    16px;
+  --radius-sm: 10px;
+  --sat: env(safe-area-inset-top);
+  --sab: env(safe-area-inset-bottom);
+}
+[data-theme="dark"] {
+  --ink:#E8F4FD; --deep:#0A1929; --ocean:#48CAE4; --glacier:#90E0EF;
+  --ice:#071A2A; --snow:#0D2137; --card:#0F2744; --text:#E8F4FD;
+  --muted:#8BAFC0; --border:#1A3A52;
+  --green:#4ADE80; --green-l:#052E16;
+  --red:#FCA5A5; --red-l:#450A0A;
+  --orange:#FBB86C; --orange-l:#2C1600;
+  --purple:#C4B5FD; --gold:#FCD34D; --gold-l:#1C1400;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:var(--snow);
+  color:var(--text);
+  min-height:100vh;
+  transition:background .3s,color .3s;
+  padding-bottom:var(--sab);
+}
+
+/* ─── NAV ─── */
+.nav{
+  background:rgba(5,28,44,.95);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  color:#fff;
+  position:sticky;
+  top:0;
+  z-index:200;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  padding-top:var(--sat);
+}
+.nav-inner{
+  max-width:1400px;margin:auto;
+  display:flex;align-items:center;gap:6px;
+  padding:0 16px;flex-wrap:wrap;
+}
+.nav-logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.15rem;font-weight:700;
+  padding:12px 0;color:#fff;
+  white-space:nowrap;letter-spacing:.3px;
+}
+.nav-logo em{color:var(--glacier);font-style:normal}
+.nav-links{display:flex;flex-wrap:wrap;gap:1px;flex:1}
+.nb{
+  background:none;border:none;color:rgba(255,255,255,.65);
+  cursor:pointer;padding:7px 10px;border-radius:8px;
+  font-size:.76rem;font-weight:600;transition:.2s;white-space:nowrap;
+  font-family:'Inter',sans-serif;
+}
+.nb:hover,.nb.active{background:rgba(255,255,255,.12);color:#fff}
+.nav-acts{display:flex;gap:6px;padding:8px 0;align-items:center}
+.ni{
+  background:rgba(255,255,255,.1);border:none;color:#fff;
+  cursor:pointer;width:34px;height:34px;border-radius:50%;
+  font-size:1rem;display:flex;align-items:center;justify-content:center;
+  transition:.2s;
+}
+.ni:hover{background:rgba(255,255,255,.2)}
+
+/* ─── PAGES ─── */
+.page{display:none;max-width:1400px;margin:auto;padding:20px 14px}
+.page.active{display:block}
+
+/* ─── HERO ─── */
+.hero{
+  position:relative;
+  border-radius:20px;
+  overflow:hidden;
+  margin-bottom:22px;
+  min-height:340px;
+  display:flex;align-items:flex-end;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(160deg,#051C2C 0%,#0A3D6B 50%,#0E6BA8 100%);
+}
+.hero-img{
+  position:absolute;inset:0;
+  background-image:url('https://images.unsplash.com/photo-1544552866-d3ed42536cfd?w=1400&q=80');
+  background-size:cover;background-position:center 40%;
+  opacity:.35;
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(5,28,44,.95) 0%, rgba(5,28,44,.4) 60%, transparent 100%);
+}
+.hero-content{position:relative;z-index:2;padding:36px 36px 40px;width:100%}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(72,202,228,.15);border:1px solid rgba(72,202,228,.3);
+  color:var(--glacier);border-radius:50px;
+  padding:4px 14px;font-size:.75rem;font-weight:700;
+  letter-spacing:.5px;text-transform:uppercase;margin-bottom:14px;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:2.4rem;font-weight:800;color:#fff;
+  line-height:1.15;margin-bottom:12px;max-width:600px;
+}
+.hero p{font-size:.97rem;color:rgba(255,255,255,.78);max-width:520px;line-height:1.65;margin-bottom:24px}
+.hero-chips{display:flex;gap:10px;flex-wrap:wrap}
+.hc{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);
+  border-radius:50px;padding:6px 16px;
+  font-size:.82rem;font-weight:600;color:rgba(255,255,255,.85);
+}
+.hc b{color:var(--glacier)}
+
+/* ─── SECTION HEADERS ─── */
+.sh{display:flex;align-items:center;gap:10px;margin:24px 0 14px}
+.sh h2{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700}
+.badge{
+  background:var(--ocean);color:#fff;
+  border-radius:50px;padding:2px 10px;font-size:.7rem;font-weight:700;
+}
+
+/* ─── CARDS ─── */
+.card{
+  background:var(--card);border-radius:var(--radius);
+  padding:18px;box-shadow:var(--shadow);
+  border:1px solid var(--border);transition:.2s;
+}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.ct{font-size:.97rem;font-weight:700;margin-bottom:6px}
+.cs{font-size:.83rem;color:var(--muted);line-height:1.55}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}
+
+/* ─── BUTTONS ─── */
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:9px 18px;border-radius:50px;border:none;
+  cursor:pointer;font-size:.86rem;font-weight:700;
+  transition:.2s;font-family:'Inter',sans-serif;
+}
+.bp{background:var(--ocean);color:#fff}.bp:hover{background:var(--deep)}
+.bs{background:var(--green);color:#fff}
+.bd{background:var(--red);color:#fff}
+.bo{background:none;border:2px solid var(--border);color:var(--text)}
+.bo:hover{border-color:var(--ocean);color:var(--ocean)}
+.bsm{padding:5px 13px;font-size:.76rem}
+
+/* ─── SPECIES CARDS (magazine style) ─── */
+.sp-card{
+  border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);cursor:pointer;
+  transition:.25s;position:relative;
+  aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:flex-end;
+}
+.sp-card:hover{transform:scale(1.02);box-shadow:var(--shadow-lg)}
+.sp-img{
+  position:absolute;inset:0;background-size:cover;background-position:center;
+  transition:.4s;
+}
+.sp-card:hover .sp-img{transform:scale(1.05)}
+.sp-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(5,28,44,.92) 0%,rgba(5,28,44,.3) 55%,transparent 100%);
+}
+.sp-content{position:relative;z-index:2;padding:16px}
+.sp-tag{
+  display:inline-block;padding:3px 10px;border-radius:50px;
+  font-size:.68rem;font-weight:700;margin-bottom:8px;
+  text-transform:uppercase;letter-spacing:.4px;
+}
+.sp-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fff;line-height:1.2;margin-bottom:4px}
+.sp-latin{font-size:.76rem;color:rgba(255,255,255,.55);font-style:italic;margin-bottom:8px}
+.sp-obs{font-size:.78rem;color:rgba(255,255,255,.8);line-height:1.5}
+.sp-modal{
+  position:fixed;inset:0;background:rgba(5,28,44,.85);z-index:500;
+  display:none;align-items:center;justify-content:center;padding:20px;
+  backdrop-filter:blur(8px);
+}
+.sp-modal.open{display:flex}
+.sp-modal-inner{
+  background:var(--card);border-radius:var(--radius);
+  max-width:600px;width:100%;max-height:90vh;overflow-y:auto;
+  box-shadow:var(--shadow-lg);
+}
+.sp-modal-img{height:220px;background-size:cover;background-position:center;border-radius:var(--radius) var(--radius) 0 0}
+.sp-modal-body{padding:22px}
+
+/* ─── FLASHCARDS ─── */
+.fc-scene{perspective:1200px;max-width:540px;margin:0 auto 18px}
+.fc{
+  width:100%;min-height:220px;position:relative;
+  transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,0,.2,1);
+  cursor:pointer;border-radius:var(--radius);
+}
+.fc.flipped{transform:rotateY(180deg)}
+.ff{
+  position:absolute;width:100%;min-height:220px;
+  backface-visibility:hidden;border-radius:var(--radius);
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:28px;text-align:center;
+}
+.ff-f{
+  background:linear-gradient(135deg,var(--deep) 0%,var(--ocean) 100%);
+  color:#fff;box-shadow:var(--shadow-lg);
+}
+.ff-b{
+  background:var(--card);border:2px solid var(--border);
+  color:var(--text);transform:rotateY(180deg);
+  box-shadow:var(--shadow-lg);
+}
+.fw{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;margin-bottom:6px}
+.fph{font-size:.9rem;opacity:.7;font-style:italic;margin-bottom:8px;color:var(--glacier)}
+.fcat{font-size:.75rem;opacity:.55;margin-top:6px;font-weight:600;letter-spacing:.4px;text-transform:uppercase}
+.fhi{font-size:.74rem;opacity:.45;margin-top:14px}
+.ftr{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:700;color:var(--ocean);margin-bottom:7px}
+.fex{font-size:.86rem;color:var(--muted);font-style:italic;line-height:1.55}
+.fc-ctrl{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.fc-pr{text-align:center;color:var(--muted);font-size:.82rem;margin-bottom:13px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.fb{
+  padding:5px 13px;border-radius:50px;
+  border:1.5px solid var(--border);background:var(--card);
+  color:var(--text);cursor:pointer;font-size:.75rem;font-weight:600;
+  transition:.2s;font-family:'Inter',sans-serif;
+}
+.fb.active{background:var(--ocean);color:#fff;border-color:var(--ocean)}
+
+/* ─── QUIZ ─── */
+.qq{background:var(--card);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-bottom:13px}
+.qqt{font-size:1.15rem;font-weight:700;margin-bottom:16px;line-height:1.4}
+.qopts{display:grid;gap:9px}
+.qo{
+  background:var(--snow);border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);padding:12px 16px;
+  cursor:pointer;font-size:.91rem;font-weight:500;
+  transition:.2s;text-align:left;font-family:'Inter',sans-serif;
+}
+.qo:hover{border-color:var(--ocean);background:var(--ice)}
+.qo.ok{background:var(--green-l);border-color:var(--green);color:var(--green)}
+.qo.bad{background:var(--red-l);border-color:var(--red);color:var(--red)}
+.qo.dis{pointer-events:none}
+.qf{padding:12px 16px;border-radius:var(--radius-sm);margin-top:10px;font-weight:600;font-size:.91rem}
+.qf.ok{background:var(--green-l);color:var(--green)}.qf.bad{background:var(--red-l);color:var(--red)}
+
+/* ─── PROGRESS BAR ─── */
+.pb{background:var(--border);border-radius:50px;height:8px;overflow:hidden;margin:5px 0}
+.pb-f{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--ocean),var(--glacier));transition:width .5s}
+
+/* ─── VOCAB TABLE ─── */
+.vs{
+  width:100%;padding:10px 18px;
+  border:1.5px solid var(--border);border-radius:50px;
+  font-size:.93rem;background:var(--card);color:var(--text);
+  outline:none;margin-bottom:13px;font-family:'Inter',sans-serif;
+  transition:.2s;
+}
+.vs:focus{border-color:var(--ocean);box-shadow:0 0 0 3px rgba(14,107,168,.12)}
+.vt{width:100%;border-collapse:collapse;font-size:.84rem}
+.vt th{
+  background:var(--deep);color:#fff;
+  padding:10px 12px;text-align:left;font-size:.75rem;font-weight:700;
+  letter-spacing:.3px;
+}
+.vt th:first-child{border-radius:var(--radius-sm) 0 0 0}
+.vt th:last-child{border-radius:0 var(--radius-sm) 0 0}
+.vt td{padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
+.vt tr:nth-child(even) td{background:var(--snow)}
+.vt tr:hover td{background:var(--ice)}
+.vph{color:var(--muted);font-style:italic;font-size:.78rem}
+.vtg{display:inline-block;padding:2px 7px;border-radius:50px;font-size:.68rem;font-weight:700;margin-left:4px}
+.spk{
+  background:none;border:1.5px solid var(--border);
+  border-radius:50%;width:26px;height:26px;cursor:pointer;
+  font-size:.82rem;transition:.2s;display:flex;align-items:center;justify-content:center;
+}
+.spk:hover{background:var(--ice);border-color:var(--ocean)}
+
+/* ─── SAFETY ─── */
+.sac{border-left:4px solid;border-radius:var(--radius);padding:15px 18px;background:var(--card);box-shadow:var(--shadow)}
+.sat2{font-weight:700;font-size:.92rem;margin-bottom:5px}
+.sae{font-size:.87rem;color:var(--ocean);font-weight:600;margin-bottom:4px;cursor:pointer;line-height:1.4}
+.san{font-size:.81rem;color:var(--muted);line-height:1.55}
+
+/* ─── CHECKLIST ─── */
+.chi{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid var(--border)}
+.chi:last-child{border-bottom:none}
+.chb{
+  width:22px;height:22px;border:2px solid var(--border);border-radius:6px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:1px;transition:.2s;font-size:.82rem;
+}
+.chb.on{background:var(--green);border-color:var(--green);color:#fff}
+.cht2{font-size:.87rem;line-height:1.5}.cht2.done{text-decoration:line-through;color:var(--muted)}
+.ctag{font-size:.7rem;color:var(--ocean);font-weight:700;margin-bottom:2px;letter-spacing:.3px}
+
+/* ─── REPORT ─── */
+.rf2{display:grid;gap:13px}
+.fg{display:flex;flex-direction:column;gap:5px}
+.fl{font-size:.79rem;font-weight:700;color:var(--muted);letter-spacing:.2px}
+.fi{
+  padding:9px 13px;border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);font-size:.87rem;
+  background:var(--card);color:var(--text);
+  outline:none;transition:.2s;font-family:'Inter',sans-serif;
+}
+.fi:focus{border-color:var(--ocean);box-shadow:0 0 0 3px rgba(14,107,168,.1)}
+.fta{min-height:90px;resize:vertical}
+.ro2{
+  background:var(--snow);border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);padding:15px;
+  font-family:'Courier New',monospace;font-size:.81rem;
+  line-height:1.8;white-space:pre-wrap;color:var(--text);
+}
+
+/* ─── TABS ─── */
+.tabs{
+  display:flex;gap:3px;background:var(--snow);
+  border-radius:12px;padding:3px;margin-bottom:18px;flex-wrap:wrap;
+  border:1px solid var(--border);
+}
+.tb{
+  padding:7px 14px;border:none;background:none;border-radius:9px;
+  cursor:pointer;font-size:.8rem;font-weight:600;
+  color:var(--muted);transition:.2s;font-family:'Inter',sans-serif;
+}
+.tb.active{background:var(--card);color:var(--ocean);box-shadow:var(--shadow-sm)}
+
+/* ─── MAP ─── */
+.map-box{
+  background:linear-gradient(180deg,#051C2C 0%,#0A3D6B 60%,#0E6BA8 100%);
+  border-radius:var(--radius);overflow:hidden;min-height:350px;position:relative;
+}
+.ma{cursor:pointer;transition:.2s;filter:drop-shadow(0 0 8px rgba(72,202,228,.2))}
+.ma:hover{opacity:.75;filter:drop-shadow(0 0 14px rgba(72,202,228,.5))}
+.leg{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.li{display:flex;align-items:center;gap:6px;font-size:.78rem}
+.ld{width:11px;height:11px;border-radius:50%}
+
+/* ─── COUNTDOWN ─── */
+.timer{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:700;text-align:center;color:var(--ocean);padding:14px}
+.timer-warn{color:var(--orange)}.timer-danger{color:var(--red);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+
+/* ─── ACHIEVEMENTS ─── */
+.ach{display:flex;align-items:center;gap:10px;padding:12px 15px;border-radius:var(--radius-sm);background:var(--snow);border:1px solid var(--border)}
+.ai2{font-size:1.7rem}.ach-l{opacity:.3;filter:grayscale(1)}
+
+/* ─── VOCABULARY PRACTICE ─── */
+.vp-card{
+  background:linear-gradient(135deg,var(--deep),#0E4A7A);
+  color:#fff;border-radius:var(--radius);padding:24px;
+  text-align:center;box-shadow:var(--shadow-lg);margin-bottom:16px;
+}
+.vp-word{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;margin-bottom:6px}
+.vp-ph{font-size:.95rem;opacity:.65;font-style:italic;color:var(--glacier)}
+
+/* ─── SCENARIO PRACTICE ─── */
+.scenario{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin-bottom:14px}
+.sc-hdr{padding:14px 18px;font-weight:700;font-size:.9rem;color:#fff}
+.sc-body{padding:14px 18px;background:var(--card)}
+.dialogue{display:flex;flex-direction:column;gap:10px}
+.msg{max-width:75%;padding:10px 14px;border-radius:12px;font-size:.88rem;line-height:1.5}
+.msg.them{background:var(--snow);border:1px solid var(--border);align-self:flex-start;border-radius:12px 12px 12px 4px}
+.msg.you{background:var(--ocean);color:#fff;align-self:flex-end;border-radius:12px 12px 4px 12px}
+.msg-label{font-size:.7rem;font-weight:700;margin-bottom:4px;opacity:.65;letter-spacing:.3px}
+
+/* ─── MISC ─── */
+.tc{text-align:center}.tm{color:var(--muted);font-size:.82rem}.mt{margin-top:14px}
+.chip{display:inline-block;padding:3px 9px;border-radius:50px;font-size:.73rem;font-weight:700;background:var(--ice);color:var(--ocean);border:1px solid var(--border)}
+.divider{border:none;border-top:1px solid var(--border);margin:20px 0}
+.section-label{font-size:.72rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:640px){
+  .hero{min-height:280px}
+  .hero h1{font-size:1.6rem}
+  .hero-content{padding:22px 20px 28px}
+  .nb{font-size:.7rem;padding:5px 7px}
+  .fw{font-size:1.5rem}
+  .sp-card{aspect-ratio:4/5}
+}
+
+/* ─── PWA INSTALL BANNER ─── */
+#pwa-b{
+  display:none;position:fixed;bottom:0;left:0;right:0;
+  background:rgba(5,28,44,.97);color:#fff;
+  padding:14px 16px;z-index:999;
+  box-shadow:0 -4px 20px rgba(0,0,0,.4);
+  align-items:center;gap:12px;
+  padding-bottom:calc(14px + env(safe-area-inset-bottom));
+  border-top:1px solid rgba(72,202,228,.2);
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+<div class="nav-inner">
+  <div class="nav-logo">🌊 <em>CCAMLR</em> Observer</div>
+  <div class="nav-links">
+    <button class="nb active" onclick="go('home')">🏠 Главная</button>
+    <button class="nb" onclick="go('vocab')">📖 Словарь</button>
+    <button class="nb" onclick="go('fc')">🃏 Карточки</button>
+    <button class="nb" onclick="go('quiz')">🧠 Тест</button>
+    <button class="nb" onclick="go('practice')">💬 Практика</button>
+    <button class="nb" onclick="go('sp')">🐟 Виды</button>
+    <button class="nb" onclick="go('rep')">📋 Отчёты</button>
+    <button class="nb" onclick="go('safe')">🆘 Безопасность</button>
+    <button class="nb" onclick="go('chk')">✅ Чек-лист</button>
+    <button class="nb" onclick="go('prog')">📊 Прогресс</button>
+    <button class="nb" onclick="go('imgquiz')">🎯 По фото</button>
+    <button class="nb" onclick="go('sprint')">⏱️ Спринт</button>
+    <button class="nb" onclick="go('phrasebook')">📖 Разговорник</button>
+  </div>
+  <div class="nav-acts">
+    <button class="ni" onclick="thm()">🌙</button>
+    <button class="ni" onclick="exp()">💾</button>
+  </div>
+</div>
+</nav>
+
+<!-- ══════════ HOME ══════════ -->
+<div id="p-home" class="page active">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-img"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">⚓ SISO Programme · Southern Ocean 2026</div>
+      <h1>Подготовка международного наблюдателя CCAMLR</h1>
+      <p>Специализированный английский язык для работы на борту рыболовного судна в Антарктике. Словарь, тесты, диалоги, отчёты — всё в одном месте.</p>
+      <div class="hero-chips">
+        <div class="hc">📖 <b>100+</b> терминов</div>
+        <div class="hc">🧠 Тесты по <b>7</b> темам</div>
+        <div class="hc">🐟 <b>21</b> вид Антарктики</div>
+        <div class="hc">📅 До октября <b>2026</b></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Countdown -->
+  <div class="card" style="margin-bottom:20px">
+    <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+      <div>
+        <div class="timer" id="cd">...</div>
+        <div class="tm tc">до октября 2026 г.</div>
+      </div>
+      <div style="flex:1;min-width:180px">
+        <div style="font-weight:700;margin-bottom:8px;font-size:.9rem">Прогресс обучения</div>
+        <div class="pb"><div class="pb-f" id="hp" style="width:0%"></div></div>
+        <div style="font-size:.78rem;color:var(--muted);margin-top:4px" id="hl">0 слов изучено</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick start -->
+  <div class="sh"><h2>🚀 Быстрый старт</h2></div>
+  <div class="grid g4" style="margin-bottom:24px">
+    <div class="card" style="cursor:pointer;border-left:4px solid var(--ocean)" onclick="go('fc')">
+      <div style="font-size:1.8rem;margin-bottom:6px">🃏</div>
+      <div class="ct">Флэшкарты</div>
+      <div class="cs">Учи слова с транскрипцией и произношением</div>
+    </div>
+    <div class="card" style="cursor:pointer;border-left:4px solid var(--green)" onclick="go('quiz')">
+      <div style="font-size:1.8rem;margin-bottom:6px">🧠</div>
+      <div class="ct">Тестирование</div>
+      <div class="cs">Проверь знания — 10 вопросов по теме</div>
+    </div>
+    <div class="card" style="cursor:pointer;border-left:4px solid var(--purple)" onclick="go('practice')">
+      <div style="font-size:1.8rem;margin-bottom:6px">💬</div>
+      <div class="ct">Диалоги на борту</div>
+      <div class="cs">Практика VHF связи и общения с командой</div>
+    </div>
+    <div class="card" style="cursor:pointer;border-left:4px solid var(--red)" onclick="go('safe')">
+      <div style="font-size:1.8rem;margin-bottom:6px">🆘</div>
+      <div class="ct">Безопасность</div>
+      <div class="cs">Аварийные фразы — Антарктика</div>
+    </div>
+  </div>
+
+  <!-- Tip of the day -->
+  <div class="sh"><h2>💡 Совет дня</h2></div>
+  <div class="card" style="border-left:4px solid var(--glacier)">
+    <div class="cs" id="tip" style="font-size:.94rem;line-height:1.7">...</div>
+    <div style="margin-top:12px"><button class="btn bo bsm" onclick="ntip()">💡 Следующий совет</button></div>
+  </div>
+
+  <!-- Antarctic photo strip -->
+  <div class="sh"><h2>🌊 Антарктика — твой будущий рабочий район</h2></div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px">
+    <div style="border-radius:12px;overflow:hidden;height:140px;background:url('https://images.unsplash.com/photo-1516912481808-3406841bd33c?w=400&q=75') center/cover"></div>
+    <div style="border-radius:12px;overflow:hidden;height:140px;background:url('https://images.unsplash.com/photo-1551415923-a2297c7fda79?w=400&q=75') center/cover"></div>
+    <div style="border-radius:12px;overflow:hidden;height:140px;background:url('https://images.unsplash.com/photo-1568430462989-44163eb1752f?w=400&q=75') center/cover"></div>
+  </div>
+  <div class="cs tc" style="margin-bottom:20px">Южный океан · Льды · Дикая природа Антарктики</div>
+</div>
+
+<!-- ══════════ VOCAB ══════════ -->
+<div id="p-vocab" class="page">
+  <div class="sh"><h2>📖 Словарь с транскрипцией</h2><span class="badge" id="vc">...</span></div>
+  <input class="vs" placeholder="🔍 Поиск по слову, переводу, теме..." oninput="fv()">
+  <div class="filters" id="vf"></div>
+  <div style="overflow-x:auto;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border)">
+    <table class="vt">
+      <thead><tr>
+        <th style="width:36px">#</th>
+        <th>ENGLISH</th>
+        <th>ТРАНСКРИПЦИЯ МФА</th>
+        <th>ПЕРЕВОД (RU)</th>
+        <th>ПРИМЕР ПРЕДЛОЖЕНИЯ</th>
+        <th style="width:36px">🔊</th>
+      </tr></thead>
+      <tbody id="vb"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════ FLASHCARDS ══════════ -->
+<div id="p-fc" class="page">
+  <div class="sh"><h2>🃏 Флэшкарты</h2></div>
+  <div class="filters" id="ff"></div>
+  <div class="fc-pr" id="fp">Карточка 1 из 0</div>
+  <div class="fc-scene">
+    <div class="fc" id="fcard" onclick="flip()">
+      <div class="ff ff-f">
+        <div style="font-size:.75rem;opacity:.5;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px" id="fcat">—</div>
+        <div class="fw" id="fw">—</div>
+        <div class="fph" id="fph">—</div>
+        <div class="fhi">👆 Нажми чтобы увидеть перевод</div>
+      </div>
+      <div class="ff ff-b">
+        <div class="ftr" id="ftr">—</div>
+        <div class="fex" id="fex">—</div>
+      </div>
+    </div>
+  </div>
+  <div class="fc-ctrl" style="margin-bottom:12px">
+    <button class="btn bd" onclick="mark(false)">❌ Не знаю</button>
+    <button class="btn bo" onclick="prev()">◀</button>
+    <button class="btn bo" onclick="shuf()">🔀</button>
+    <button class="btn bo" onclick="nxt()">▶</button>
+    <button class="btn bs" onclick="mark(true)">✅ Знаю</button>
+  </div>
+  <div class="tc" style="margin-bottom:16px">
+    <button class="btn bp bsm" onclick="spkc()">🔊 Произношение</button>
+    <button class="btn bo bsm" onclick="rfc()">↩️ Сначала</button>
+  </div>
+  <div id="fst"></div>
+</div>
+
+<!-- ══════════ QUIZ ══════════ -->
+<div id="p-quiz" class="page">
+  <div class="sh"><h2>🧠 Тестирование знаний</h2></div>
+  <div class="tabs" id="qt">
+    <button class="tb active" onclick="sq('all',this)">🌐 Все темы</button>
+    <button class="tb" onclick="sq('vessel',this)">🚢 Судно</button>
+    <button class="tb" onclick="sq('species',this)">🐟 Виды</button>
+    <button class="tb" onclick="sq('docs',this)">📋 Документы</button>
+    <button class="tb" onclick="sq('comm',this)">💬 Общение</button>
+    <button class="tb" onclick="sq('ccamlr',this)">🌊 CCAMLR</button>
+    <button class="tb" onclick="sq('safety',this)">🆘 Безопасность</button>
+    <button class="tb" onclick="sq('nato',this)">📻 NATO</button>
+  </div>
+  <div id="qa"></div>
+</div>
+
+<!-- ══════════ PRACTICE (DIALOGUES) ══════════ -->
+<div id="p-practice" class="page">
+  <div class="sh"><h2>💬 Практика диалогов на борту</h2></div>
+  <div class="tabs">
+    <button class="tb active" onclick="spt('morning',this)">🌅 Утренний брифинг</button>
+    <button class="tb" onclick="spt('inspection',this)">🔍 Инспекция</button>
+    <button class="tb" onclick="spt('violation',this)">⚠️ Нарушение</button>
+    <button class="tb" onclick="spt('vhf',this)">📻 VHF связь</button>
+    <button class="tb" onclick="spt('emergency',this)">🆘 Аварийная ситуация</button>
+  </div>
+  <div id="pa2"></div>
+</div>
+
+<!-- ══════════ SPECIES ══════════ -->
+<div id="p-sp" class="page">
+  <div class="sh"><h2>🐟 Виды Антарктики — Определитель</h2><span class="badge">21 вид</span></div>
+  <div class="tabs">
+    <button class="tb active" onclick="sst('fish',this)">🎣 Промысловые рыбы</button>
+    <button class="tb" onclick="sst('mammals',this)">🦭 Морские млекопитающие</button>
+    <button class="tb" onclick="sst('birds',this)">🐦 Морские птицы</button>
+  </div>
+  <div id="spg" class="grid g3"></div>
+</div>
+
+<!-- Species modal -->
+<div class="sp-modal" id="spmod" onclick="if(event.target===this)clsmod()">
+  <div class="sp-modal-inner">
+    <div class="sp-modal-img" id="smi"></div>
+    <div class="sp-modal-body" id="smb"></div>
+  </div>
+</div>
+
+<!-- ══════════ REPORTS ══════════ -->
+<div id="p-rep" class="page">
+  <div class="sh"><h2>📋 Симулятор отчётов CCAMLR</h2></div>
+  <div class="tabs">
+    <button class="tb active" onclick="srt('daily',this)">📅 Суточный отчёт</button>
+    <button class="tb" onclick="srt('viol',this)">⚠️ Нарушение CM</button>
+    <button class="tb" onclick="srt('tmpl',this)">📝 Шаблоны фраз</button>
+  </div>
+  <div id="ra"></div>
+</div>
+
+<!-- ══════════ SAFETY ══════════ -->
+<div id="p-safe" class="page">
+  <div class="sh"><h2>🆘 Безопасность в Антарктике</h2></div>
+  <div class="card" style="background:linear-gradient(135deg,#450A0A,#9B1C1C);color:#fff;margin-bottom:18px;border:none">
+    <div style="font-size:1.1rem;font-weight:700;margin-bottom:6px">⚠️ В воде -2°C без гидрокостюма — 5-10 минут до потери сознания</div>
+    <div style="opacity:.85;font-size:.88rem;line-height:1.6">Антарктика — самый опасный рабочий район в мире. Изучи эти фразы НАИЗУСТЬ.</div>
+  </div>
+  <div class="grid g2" id="sg"></div>
+</div>
+
+<!-- ══════════ CHECKLIST ══════════ -->
+<div id="p-chk" class="page">
+  <div class="sh"><h2>✅ Ежедневный чек-лист наблюдателя</h2></div>
+  <div class="tabs">
+    <button class="tb active" onclick="sct('morning',this)">🌅 Утро</button>
+    <button class="tb" onclick="sct('day',this)">☀️ День</button>
+    <button class="tb" onclick="sct('evening',this)">🌙 Вечер</button>
+    <button class="tb" onclick="sct('pre',this)">🚢 Перед отплытием</button>
+  </div>
+  <div id="ca"></div>
+  <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn bo bsm" onclick="rch()">↩️ Сбросить</button>
+    <button class="btn bp bsm" onclick="window.print()">🖨️ Распечатать</button>
+  </div>
+</div>
+
+<!-- ══════════ PROGRESS ══════════ -->
+<div id="p-prog" class="page">
+  <div class="sh"><h2>📊 Мой прогресс</h2></div>
+  <div class="grid g3" style="margin-bottom:20px">
+    <div class="card tc"><div style="font-size:2.4rem;font-weight:800;color:var(--ocean);font-family:'Playfair Display',serif" id="pw">0</div><div class="cs">слов изучено</div></div>
+    <div class="card tc"><div style="font-size:2.4rem;font-weight:800;color:var(--green);font-family:'Playfair Display',serif" id="pq">0%</div><div class="cs">правильных ответов</div></div>
+    <div class="card tc"><div style="font-size:2.4rem;font-weight:800;color:var(--gold);font-family:'Playfair Display',serif" id="pa">0</div><div class="cs">достижений</div></div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <div class="ct" style="margin-bottom:14px">Прогресс по темам</div>
+    <div id="tp"></div>
+  </div>
+  <div class="sh"><h2>🏆 Достижения</h2></div>
+  <div class="grid g3" id="ag"></div>
+  <div style="margin-top:18px"><button class="btn bo bsm" onclick="rp()">↩️ Сбросить прогресс</button></div>
+</div>
+
+
+<div id="p-imgquiz" class="page">
+  <div class="sh"><h2>🎯 Угадай вид по фотографии</h2></div>
+  <div class="card" style="margin-bottom:18px;background:linear-gradient(135deg,var(--deep),#0E4A7A);color:#fff;border:none">
+    <div style="font-size:.9rem;opacity:.85;line-height:1.6">Тренируй визуальное распознавание видов и оборудования — как на борту судна.</div>
+  </div>
+  <div id="iqarea"><div class="card tc" style="padding:36px"><div style="font-size:2rem;margin-bottom:10px">🎯</div><div class="ct">Нажми кнопку чтобы начать</div><div style="margin-top:14px"><button class="btn bp" onclick="go_iq()">Начать тест по фото</button></div></div></div>
+</div>
+
+<div id="p-sprint" class="page">
+  <div class="sh"><h2>⏱️ Режим Спринт — 60 секунд</h2></div>
+  <div id="sprintarea"><div class="card tc" style="padding:40px"><div style="font-size:3rem;margin-bottom:12px">⏱️</div><div class="ct" style="font-size:1.2rem;margin-bottom:8px">Готов к спринту?</div><div class="cs" style="margin-bottom:22px">60 секунд — слушай слово, говори перевод, оценивай себя!</div><button class="btn bp" style="font-size:1.1rem;padding:14px 32px" onclick="startSprint()">🚀 Начать!</button></div></div>
+</div>
+
+<div id="p-phrasebook" class="page">
+  <div class="sh"><h2>📖 Разговорник наблюдателя CCAMLR</h2></div>
+  <div id="pbarea"></div>
+</div>
+
+<!-- PWA banner -->
+<div id="pwa-b" style="display:none;position:fixed;bottom:0;left:0;right:0;background:rgba(5,28,44,.97);color:#fff;padding:14px 16px;z-index:999;box-shadow:0 -4px 20px rgba(0,0,0,.4);align-items:center;gap:12px;border-top:1px solid rgba(72,202,228,.2)">
+  <span style="font-size:1.4rem">🌊</span>
+  <div style="flex:1">
+    <div style="font-weight:700;font-size:.9rem">Добавить на экран iPhone</div>
+    <div style="font-size:.76rem;opacity:.7">Нажми Поделиться → На экран «Домой»</div>
+  </div>
+  <button onclick="document.getElementById('pwa-b').style.display='none';localStorage.setItem('pwd','1')" style="background:rgba(255,255,255,.15);border:none;color:#fff;padding:6px 14px;border-radius:50px;cursor:pointer;font-size:.82rem;font-weight:700">✕</button>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════
+const V=[
+{e:"vessel",p:"[ˈvɛs.əl]",r:"судно, корабль",x:"The fishing vessel left port at dawn.",c:"vessel"},
+{e:"trawler",p:"[ˈtrɔː.lər]",r:"траулер",x:"The trawler returned with a full hold.",c:"vessel"},
+{e:"trawl net",p:"[trɔːl nɛt]",r:"трал",x:"The trawl net drags along the seabed.",c:"vessel"},
+{e:"longline",p:"[ˈlɒŋ.laɪn]",r:"ярус (снасть)",x:"Longline fishing targets deep-sea species.",c:"vessel"},
+{e:"hook",p:"[hʊk]",r:"крючок",x:"Each longline has thousands of hooks.",c:"vessel"},
+{e:"winch",p:"[wɪntʃ]",r:"лебёдка",x:"The winch lifts the fishing gear.",c:"vessel"},
+{e:"fish hold",p:"[fɪʃ həʊld]",r:"рыбный трюм",x:"Store the catch in the fish hold.",c:"vessel"},
+{e:"bridge",p:"[brɪdʒ]",r:"капитанский мостик",x:"The captain is on the bridge.",c:"vessel"},
+{e:"stern",p:"[stɜːn]",r:"корма",x:"The net is deployed from the stern.",c:"vessel"},
+{e:"bow",p:"[baʊ]",r:"нос судна",x:"Waves break over the bow.",c:"vessel"},
+{e:"starboard",p:"[ˈstɑː.bərd]",r:"правый борт",x:"Move the gear to starboard.",c:"vessel"},
+{e:"port side",p:"[pɔːrt saɪd]",r:"левый борт",x:"The boat tilted to the port side.",c:"vessel"},
+{e:"hull",p:"[hʌl]",r:"корпус судна",x:"The hull was damaged in the storm.",c:"vessel"},
+{e:"sonar",p:"[ˈsəʊ.nɑːr]",r:"сонар",x:"Sonar detected a large school of fish.",c:"vessel"},
+{e:"radar",p:"[ˈreɪ.dɑːr]",r:"радар",x:"The radar shows another vessel nearby.",c:"vessel"},
+{e:"VHF radio",p:"[viː.eɪtʃ.ɛf]",r:"УКВ-радиостанция",x:"Call coast guard on VHF channel 16.",c:"vessel"},
+{e:"anchor",p:"[ˈæŋ.kər]",r:"якорь",x:"Drop the anchor in calm waters.",c:"vessel"},
+{e:"deck",p:"[dɛk]",r:"палуба",x:"Be careful on the wet deck.",c:"vessel"},
+{e:"galley",p:"[ˈɡæl.i]",r:"камбуз",x:"Meals are prepared in the galley.",c:"vessel"},
+{e:"cabin",p:"[ˈkæb.ɪn]",r:"каюта",x:"The observer has a private cabin.",c:"vessel"},
+{e:"catch",p:"[kætʃ]",r:"улов",x:"What is today's catch?",c:"species"},
+{e:"bycatch",p:"[ˈbaɪ.kætʃ]",r:"прилов (нежелательный)",x:"Reduce bycatch of non-target species.",c:"species"},
+{e:"quota",p:"[ˈkwəʊ.tə]",r:"квота вылова",x:"We have reached the annual quota.",c:"species"},
+{e:"biomass",p:"[ˈbaɪ.əʊ.mæs]",r:"биомасса",x:"Estimate the total fish biomass.",c:"species"},
+{e:"Patagonian toothfish",p:"[ˌpæt.əˈɡəʊ.ni.ən ˈtuːθ.fɪʃ]",r:"патагонский клыкач",x:"Patagonian toothfish is the main CCAMLR target species.",c:"species"},
+{e:"Antarctic toothfish",p:"[æntˈɑːk.tɪk ˈtuːθ.fɪʃ]",r:"антарктический клыкач",x:"Antarctic toothfish is found in the Ross Sea.",c:"species"},
+{e:"Antarctic krill",p:"[æntˈɑːk.tɪk krɪl]",r:"антарктический криль",x:"Krill forms the base of the Antarctic food chain.",c:"species"},
+{e:"mackerel icefish",p:"[ˈmæk.rəl ˈaɪs.fɪʃ]",r:"белокровная рыба",x:"Icefish has no haemoglobin in its blood.",c:"species"},
+{e:"skate",p:"[skeɪt]",r:"скат",x:"Skates are often caught as bycatch.",c:"species"},
+{e:"spawning",p:"[ˈspɔː.nɪŋ]",r:"нерест",x:"Fishing is banned during spawning season.",c:"species"},
+{e:"juvenile fish",p:"[ˈdʒuː.və.naɪl fɪʃ]",r:"молодь рыбы",x:"Juveniles must be released immediately.",c:"species"},
+{e:"stock",p:"[stɒk]",r:"рыбный запас",x:"The toothfish stock is closely monitored.",c:"species"},
+{e:"target species",p:"[ˈtɑː.ɡɪt ˈspiː.ʃiːz]",r:"целевой вид",x:"Toothfish is the target species here.",c:"species"},
+{e:"migration",p:"[maɪˈɡreɪ.ʃən]",r:"миграция",x:"Fish migration patterns change seasonally.",c:"species"},
+{e:"logbook",p:"[ˈlɒɡ.bʊk]",r:"промысловый журнал",x:"Record all data in the logbook.",c:"docs"},
+{e:"catch certificate",p:"[kætʃ səˈtɪf.ɪ.kət]",r:"сертификат на улов",x:"The catch certificate proves legal origin.",c:"docs"},
+{e:"observer report",p:"[əbˈzɜː.vər rɪˈpɔːt]",r:"отчёт наблюдателя",x:"Submit the observer report daily.",c:"docs"},
+{e:"non-compliance",p:"[nɒn kəmˈplaɪ.əns]",r:"нарушение (несоответствие)",x:"Note any non-compliance in your report.",c:"docs"},
+{e:"violation",p:"[ˌvaɪ.əˈleɪ.ʃən]",r:"нарушение правил",x:"This is a serious violation.",c:"docs"},
+{e:"CPUE",p:"[siː.piː.juː.iː]",r:"улов на единицу усилия",x:"CPUE indicates fish abundance.",c:"docs"},
+{e:"IUU fishing",p:"[aɪ.juː.juː ˈfɪʃ.ɪŋ]",r:"ННН-промысел (незаконный)",x:"IUU fishing threatens fish stocks.",c:"docs"},
+{e:"data form",p:"[ˈdeɪ.tə fɔːm]",r:"форма данных CCAMLR",x:"Fill in the CCAMLR data form after each haul.",c:"docs"},
+{e:"haul report",p:"[hɔːl rɪˈpɔːt]",r:"отчёт по тралению",x:"Fill in the haul report after each tow.",c:"docs"},
+{e:"signature",p:"[ˈsɪɡ.nɪ.tʃər]",r:"подпись",x:"The captain must provide his signature.",c:"docs"},
+{e:"discard",p:"[ˈdɪs.kɑːd]",r:"выброс улова",x:"Discards must be recorded in the logbook.",c:"docs"},
+{e:"compliance",p:"[kəmˈplaɪ.əns]",r:"соответствие нормам",x:"Ensure full compliance with regulations.",c:"docs"},
+{e:"Good morning Captain",p:"[ɡʊd ˈmɔː.nɪŋ ˈkæp.tɪn]",r:"Доброе утро, капитан.",x:"Standard morning greeting on board.",c:"comm"},
+{e:"Please repeat",p:"[pliːz rɪˈpiːt]",r:"Пожалуйста, повторите.",x:"Ask to repeat information.",c:"comm"},
+{e:"I do not understand",p:"[aɪ dəʊnt ˌʌn.dəˈstænd]",r:"Я не понимаю.",x:"Basic communication phrase.",c:"comm"},
+{e:"I need to inspect",p:"[aɪ niːd tʊ ɪnˈspɛkt]",r:"Мне необходимо проверить...",x:"Start an inspection request.",c:"comm"},
+{e:"Please stop fishing",p:"[pliːz stɒp ˈfɪʃ.ɪŋ]",r:"Прекратите лов, пожалуйста.",x:"Order to stop fishing.",c:"comm"},
+{e:"This is a violation",p:"[ðɪs ɪz ə ˌvaɪ.əˈleɪ.ʃən]",r:"Это является нарушением.",x:"Formal statement of violation.",c:"comm"},
+{e:"May I see your logbook",p:"[meɪ aɪ siː jɔː ˈlɒɡ.bʊk]",r:"Могу я увидеть ваш журнал?",x:"Request for logbook.",c:"comm"},
+{e:"Thank you for your cooperation",p:"[θæŋk juː fər jɔː kəʊˌɒp.əˈreɪ.ʃən]",r:"Спасибо за сотрудничество.",x:"Polite closing phrase.",c:"comm"},
+{e:"I will note this in my report",p:"[aɪ wɪl nəʊt ðɪs ɪn maɪ rɪˈpɔːt]",r:"Я внесу это в свой отчёт.",x:"Warning about documentation.",c:"comm"},
+{e:"Could you speak more slowly",p:"[kʊd juː spiːk mɔː ˈsləʊ.li]",r:"Говорите медленнее, пожалуйста.",x:"Ask for slower speech.",c:"comm"},
+{e:"What is our current position",p:"[wɒt ɪz aʊər ˈkʌr.ənt pəˈzɪʃ.ən]",r:"Каковы наши координаты?",x:"Ask for GPS position.",c:"comm"},
+{e:"Please sign this form",p:"[pliːz saɪn ðɪs fɔːm]",r:"Пожалуйста, подпишите форму.",x:"Request signature from captain.",c:"comm"},
+{e:"SISO",p:"[ˈsiː.səʊ]",r:"Схема международного научного наблюдения",x:"SISO requires an observer on every CCAMLR vessel.",c:"ccamlr"},
+{e:"Conservation Measure",p:"[ˌkɒn.səˈveɪ.ʃən ˈmɛʒ.ər]",r:"Мера по охране (CM)",x:"Conservation Measure 41-01 regulates observer duties.",c:"ccamlr"},
+{e:"otolith",p:"[ˈɒt.ə.lɪθ]",r:"отолит (ушной камень)",x:"Otoliths are used to determine fish age.",c:"ccamlr"},
+{e:"otolith extraction",p:"[ˈɒt.ə.lɪθ ɪkˈstræk.ʃən]",r:"извлечение отолита",x:"Otolith extraction is mandatory for toothfish.",c:"ccamlr"},
+{e:"gutted weight",p:"[ˈɡʌt.ɪd weɪt]",r:"вес потрошёной рыбы",x:"Record the gutted weight of each toothfish.",c:"ccamlr"},
+{e:"fork length",p:"[fɔːk lɛŋθ]",r:"длина до развилки хвоста",x:"Measure fork length for all sampled fish.",c:"ccamlr"},
+{e:"gonad stage",p:"[ˈɡəʊ.næd steɪdʒ]",r:"стадия гонад (1-6)",x:"Note the gonad stage for each fish sampled.",c:"ccamlr"},
+{e:"set",p:"[sɛt]",r:"постановка яруса",x:"Record the start time of each set.",c:"ccamlr"},
+{e:"haul",p:"[hɔːl]",r:"выборка яруса / трала",x:"How many hauls were completed today?",c:"ccamlr"},
+{e:"soak time",p:"[səʊk taɪm]",r:"время выдержки яруса",x:"Record soak time from set to haul.",c:"ccamlr"},
+{e:"BED",p:"[biː.iː.diː]",r:"устройство отпугивания птиц",x:"BED must be deployed during every haul.",c:"ccamlr"},
+{e:"tori line",p:"[ˈtɒr.i laɪn]",r:"флаг-стример (торилайн)",x:"Tori lines scare birds away during setting.",c:"ccamlr"},
+{e:"night setting",p:"[naɪt ˈsɛt.ɪŋ]",r:"ночная постановка яруса",x:"Night setting reduces seabird bycatch.",c:"ccamlr"},
+{e:"seabird bycatch",p:"[ˈsiː.bɜːd ˈbaɪ.kætʃ]",r:"прилов морских птиц",x:"Report all seabird bycatch immediately.",c:"ccamlr"},
+{e:"incidental mortality",p:"[ˌɪn.sɪˈdɛn.təl mɔːˈtæl.ɪ.ti]",r:"случайная гибель",x:"Document all incidental mortality events.",c:"ccamlr"},
+{e:"EEZ",p:"[iː.iː.zɛd]",r:"Исключительная экономическая зона",x:"Fishing in the EEZ requires a license.",c:"ccamlr"},
+{e:"Man overboard",p:"[mæn ˈəʊ.və.bɔːd]",r:"Человек за бортом!",x:"Shout and point at the person in water.",c:"safety"},
+{e:"Fire",p:"[faɪər]",r:"Пожар!",x:"Emergency: fire on board.",c:"safety"},
+{e:"Abandon ship",p:"[əˈbæn.dən ʃɪp]",r:"Покинуть судно!",x:"Order to evacuate the vessel.",c:"safety"},
+{e:"Muster station",p:"[ˈmʌs.tər ˈsteɪ.ʃən]",r:"Место сбора (аварийное)",x:"Proceed to your muster station.",c:"safety"},
+{e:"life jacket",p:"[laɪf ˈdʒæk.ɪt]",r:"спасательный жилет",x:"Put on your life jacket immediately.",c:"safety"},
+{e:"immersion suit",p:"[ɪˈmɜː.ʃən suːt]",r:"гидрокостюм выживания",x:"Put on your immersion suit in cold water.",c:"safety"},
+{e:"EPIRB",p:"[ˈiː.pɜːb]",r:"аварийный маяк (ЕПИРБ)",x:"The EPIRB sends our GPS position to rescue.",c:"safety"},
+{e:"hypothermia",p:"[ˌhaɪ.pəˈθɜː.mi.ə]",r:"гипотермия",x:"Hypothermia can occur in minutes in polar water.",c:"safety"},
+{e:"frostbite",p:"[ˈfrɒst.baɪt]",r:"обморожение",x:"Cover exposed skin to prevent frostbite.",c:"safety"},
+{e:"pack ice",p:"[pæk aɪs]",r:"паковый лёд",x:"The vessel entered pack ice at dawn.",c:"safety"},
+{e:"iceberg",p:"[ˈaɪs.bɜːɡ]",r:"айсберг",x:"Icebergs have 90% of mass underwater.",c:"safety"},
+{e:"wind chill",p:"[wɪnd tʃɪl]",r:"ветро-холодовой индекс",x:"Wind chill made it feel like -40C.",c:"safety"},
+{e:"Alpha",p:"[ˈæl.fə]",r:"А — Альфа (NATO)",x:"Alpha is the first letter of NATO alphabet.",c:"nato"},
+{e:"Bravo",p:"[ˈbrɑː.vəʊ]",r:"Б — Браво (NATO)",x:"Bravo confirms correct action.",c:"nato"},
+{e:"Charlie",p:"[ˈtʃɑː.li]",r:"В — Чарли (NATO)",x:"Charlie sector is on starboard side.",c:"nato"},
+{e:"Delta",p:"[ˈdɛl.tə]",r:"Г — Дельта (NATO)",x:"Delta: proceed to the bridge.",c:"nato"},
+{e:"Echo",p:"[ˈɛk.əʊ]",r:"Д — Эко (NATO)",x:"Echo: confirm receipt of message.",c:"nato"},
+{e:"Foxtrot",p:"[ˈfɒks.trɒt]",r:"Ж — Фокстрот (NATO)",x:"Foxtrot: I am disabled.",c:"nato"},
+{e:"Golf",p:"[ɡɒlf]",r:"З — Гольф (NATO)",x:"Golf: I require a pilot.",c:"nato"},
+{e:"Hotel",p:"[həʊˈtɛl]",r:"И — Хотел (NATO)",x:"Hotel: I have a pilot on board.",c:"nato"},
+{e:"Mayday",p:"[ˈmeɪ.deɪ]",r:"Мэйдэй — сигнал бедствия",x:"Mayday Mayday Mayday — distress call.",c:"nato"},
+{e:"Roger",p:"[ˈrɒdʒ.ər]",r:"Роджер — принято",x:"Roger: message received and understood.",c:"nato"},
+{e:"Wilco",p:"[ˈwɪl.kəʊ]",r:"Уилко — выполню",x:"Wilco: will comply with instructions.",c:"nato"},
+{e:"Say again",p:"[seɪ əˈɡɛn]",r:"Повторите",x:"Say again: please repeat your message.",c:"nato"},
+{e:"Over",p:"[ˈəʊ.vər]",r:"Приём / конец передачи",x:"Over: I have finished transmitting.",c:"nato"},
+{e:"Out",p:"[aʊt]",r:"Конец связи",x:"Out: conversation is finished.",c:"nato"},
+{e:"Pan-Pan",p:"[pæn pæn]",r:"Пан-Пан — срочный вызов",x:"Pan-Pan is an urgency signal.",c:"nato"},
+{e:"Stand by",p:"[stænd baɪ]",r:"Ждите",x:"Stand by: wait for further instructions.",c:"nato"}
+];
+
+const CAT={all:"Все темы",vessel:"🚢 Судно",species:"🐟 Виды",docs:"📋 Документы",comm:"💬 Общение",ccamlr:"🌊 CCAMLR",safety:"🆘 Безопасность",nato:"📻 NATO"};
+const CC={vessel:"#0E6BA8",species:"#1A6B3A",docs:"#C05621",comm:"#5B21B6",ccamlr:"#051C2C",safety:"#9B1C1C",nato:"#374151"};
+
+// Species data with Unsplash images
+const SP={
+fish:[
+{n:"Patagonian toothfish",r:"Патагонский клыкач",l:"Dissostichus eleginoides",
+img:"https://images.unsplash.com/photo-1571752726703-5e7d1f6a986d?w=600&q=75",
+cl:"#0E6BA8",tag:"Целевой вид",
+d:"До 2 м длиной, до 100 кг. Серебристо-серая окраска, крупные острые зубы. Обитает на глубинах 300–3500 м. ГЛАВНЫЙ промысловый вид CCAMLR.",
+o:"⚠️ КРИТИЧЕСКИ: снимать отолиты с КАЖДОЙ рыбы! Записывать gutted weight, fork length, gonad stage. Строгая квота!"},
+{n:"Antarctic toothfish",r:"Антарктический клыкач",l:"Dissostichus mawsoni",
+img:"https://images.unsplash.com/photo-1544552866-d3ed42536cfd?w=600&q=75",
+cl:"#1e3a5f",tag:"Целевой вид",
+d:"Крупнее патагонского — до 175 кг. Более тёмная окраска. Глубина: 300–2200 м. Районы: 88.1, 88.2.",
+o:"Море Росса и Тихоокеанский сектор. Квота строго ограничена CCAMLR."},
+{n:"Antarctic krill",r:"Антарктический криль",l:"Euphausia superba",
+img:"https://images.unsplash.com/photo-1560275619-4cc5fa59d3ae?w=600&q=75",
+cl:"#FF6D00",tag:"Целевой вид",
+d:"Мелкий рачок 4–6 см, розово-оранжевый. Образует огромные скопления. Основа пищевой цепи Антарктики.",
+o:"Промысел — траловый. Районы 48.1–48.4. Объём строго регламентирован."},
+{n:"Mackerel icefish",r:"Белокровная рыба",l:"Champsocephalus gunnari",
+img:"https://images.unsplash.com/photo-1544552866-d3ed42536cfd?w=600&q=75",
+cl:"#00838F",tag:"Прилов",
+d:"УНИКАЛЬНЫЙ ВИД: прозрачная кровь без гемоглобина! До 50 см, белёсая окраска. Глубина: 100–700 м.",
+o:"Идентифицировать по бесцветной крови. Встречается как прилов."},
+{n:"Skate",r:"Антарктический скат",l:"Bathyraja spp.",
+img:"https://images.unsplash.com/photo-1506953823976-52e1fdc0149a?w=600&q=75",
+cl:"#7C3AED",tag:"Прилов",
+d:"Плоское тело ромбовидной формы, хвост с шипами. Несколько видов глубоководных скатов.",
+o:"Прилов — документировать обязательно! Изучить Skate Discard Poster (есть на русском!)."},
+{n:"Grenadier",r:"Гренадер (макрурус)",l:"Macrourus spp.",
+img:"https://images.unsplash.com/photo-1544552866-d3ed42536cfd?w=600&q=75",
+cl:"#374151",tag:"Прилов",
+d:"Длинный конусовидный хвост, крупная голова. Глубина 200–2000 м.",
+o:"Частый прилов при ярусном промысле. Документировать по видам."},
+{n:"Crocodile icefish",r:"Крокодиловая белокровная рыба",l:"Champsocephalus aceratus",
+img:"https://images.unsplash.com/photo-1585409677983-0f6c41ca9c3b?w=600&q=75",
+cl:"#065F46",tag:"Охраняемый",
+d:"Крупная хищная рыба без гемоглобина. До 70 см. Семейство Channichthyidae.",
+o:"Охраняемый в ряде районов. Идентифицировать и записывать при поимке."}
+],
+mammals:[
+{n:"Antarctic fur seal",r:"Антарктический морской котик",l:"Arctocephalus gazella",
+img:"https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?w=600&q=75",
+cl:"#92400E",tag:"Охраняемый",
+d:"Тёмно-коричневый, заострённая морда, видимые ушные раковины. Самцы до 2 м, 200 кг.",
+o:"CM 25-03: при поимке НЕМЕДЛЕННО освободить. Зафиксировать вид, состояние, время, позицию."},
+{n:"Weddell seal",r:"Тюлень Уэдделла",l:"Leptonychotes weddellii",
+img:"https://images.unsplash.com/photo-1551415923-a2297c7fda79?w=600&q=75",
+cl:"#475569",tag:"Охраняемый",
+d:"Пятнистый серо-коричневый, короткая морда. До 3 м. Обитает у льдов круглый год.",
+o:"Охраняемый. Часто отдыхает на льдинах. Фиксировать встречи в суточном отчёте."},
+{n:"Humpback whale",r:"Горбатый кит",l:"Megaptera novaeangliae",
+img:"https://images.unsplash.com/photo-1568430462989-44163eb1752f?w=600&q=75",
+cl:"#1E3A8A",tag:"Строго охраняемый",
+d:"Длинные белые грудные плавники, горб на спине. 12–16 м. Часто у кромки льда.",
+o:"СТРОГО ОХРАНЯЕМЫЙ. Взаимодействие со снастями = немедленный отчёт! CM 25-03."},
+{n:"Minke whale",r:"Малый полосатик (минке)",l:"Balaenoptera bonaerensis",
+img:"https://images.unsplash.com/photo-1544552866-d3ed42536cfd?w=600&q=75",
+cl:"#1E40AF",tag:"Охраняемый",
+d:"Небольшой кит 7–10 м. Заострённая морда, белые полосы на плавниках.",
+o:"Охраняемый. Часто встречается вблизи судов. Фиксировать встречи."},
+{n:"Orca / Killer whale",r:"Касатка (кит-убийца)",l:"Orcinus orca",
+img:"https://images.unsplash.com/photo-1568430462989-44163eb1752f?w=600&q=75",
+cl:"#111827",tag:"Охраняемый",
+d:"Чёрно-белая окраска, высокий спинной плавник. До 9 м. Живёт группами.",
+o:"Охотится на клыкача! Иногда снимает улов с яруса. Фиксировать все взаимодействия."},
+{n:"Leopard seal",r:"Морской леопард",l:"Hydrurga leptonyx",
+img:"https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?w=600&q=75",
+cl:"#374151",tag:"Опасен!",
+d:"Пятнистый, огромная пасть, агрессивный. До 3.5 м. У кромки льда.",
+o:"⚠️ ОПАСЕН ДЛЯ ЛЮДЕЙ! Держать дистанцию. Не приближаться! Фиксировать встречи."},
+{n:"Southern elephant seal",r:"Южный морской слон",l:"Mirounga leonina",
+img:"https://images.unsplash.com/photo-1551415923-a2297c7fda79?w=600&q=75",
+cl:"#78350F",tag:"Охраняемый",
+d:"Самцы до 4 м, до 3000 кг. Хоботок у самцов. Серо-коричневый.",
+o:"Крупнейший тюлень в мире. Охраняемый. Фиксировать встречи в отчёте."}
+],
+birds:[
+{n:"Wandering albatross",r:"Странствующий альбатрос",l:"Diomedea exulans",
+img:"https://images.unsplash.com/photo-1606041008023-472dfb5e530f?w=600&q=75",
+cl:"#1E40AF",tag:"Критически важно!",
+d:"КРУПНЕЙШАЯ летящая птица — размах крыльев до 3.5 м! Белое тело, тёмные крылья у молодых.",
+o:"⚠️ КРИТИЧЕСКИ! Прилов = нарушение CM 25-02. Мёртвую птицу — взвесить, измерить, сохранить!"},
+{n:"Black-browed albatross",r:"Чернобровый альбатрос",l:"Thalassarche melanophris",
+img:"https://images.unsplash.com/photo-1606041008023-472dfb5e530f?w=600&q=75",
+cl:"#1E3A8A",tag:"Наблюдать!",
+d:"Белое тело, тёмные крылья, жёлтый клюв, чёрная бровь.",
+o:"Наиболее часто попадается в прилов! Мониторинг обязателен. Изучить ID guide."},
+{n:"Grey-headed albatross",r:"Сероголовый альбатрос",l:"Thalassarche chrysostoma",
+img:"https://images.unsplash.com/photo-1606041008023-472dfb5e530f?w=600&q=75",
+cl:"#374151",tag:"Охраняемый",
+d:"Серая голова, жёлто-чёрный клюв. Белое тело, тёмные крылья.",
+o:"Охраняемый. Идентифицировать по серой голове, не белой."},
+{n:"Southern giant petrel",r:"Южный гигантский буревестник",l:"Macronectes giganteus",
+img:"https://images.unsplash.com/photo-1606041008023-472dfb5e530f?w=600&q=75",
+cl:"#4B5563",tag:"Наблюдать!",
+d:"Крупный — до 2 м размах. Серо-коричневый или белый морф. Большой светлый клюв.",
+o:"Часто следует за судном. Идентифицировать и фиксировать при прилове."},
+{n:"Chinstrap penguin",r:"Антарктический пингвин",l:"Pygoscelis antarcticus",
+img:"https://images.unsplash.com/photo-1516912481808-3406841bd33c?w=600&q=75",
+cl:"#1F2937",tag:"Охраняемый",
+d:"Чёрно-белый, тонкая чёрная полоска под подбородком. До 75 см.",
+o:"Охраняемый. Не беспокоить. Фиксировать присутствие рядом с судном."},
+{n:"Macaroni penguin",r:"Золотоволосый пингвин",l:"Eudyptes chrysolophus",
+img:"https://images.unsplash.com/photo-1516912481808-3406841bd33c?w=600&q=75",
+cl:"#B45309",tag:"Охраняемый",
+d:"Золотисто-жёлтые перья-хохолок на голове. До 70 см.",
+o:"Охраняемый. Крупнейшая популяция — Южная Георгия (район 48.3)."},
+{n:"Antarctic petrel",r:"Антарктический буревестник",l:"Thalassoica antarctica",
+img:"https://images.unsplash.com/photo-1606041008023-472dfb5e530f?w=600&q=75",
+cl:"#92400E",tag:"Наблюдать!",
+d:"Коричнево-белый, контрастный рисунок. Скользящий полёт над волнами.",
+o:"Типичный вид Антарктики. Фиксировать при прилове."}
+]};
+
+const SAFE=[
+{cl:"#9B1C1C",t:"🚨 Man overboard!",e:"Man overboard! LEFT side! Keep in sight! Do not lose visual contact!",n:"Кричать, бросить спасательный круг, не терять из виду. Немедленно сообщить на мостик. Записать время и координаты."},
+{cl:"#C05621",t:"🔥 Fire on board",e:"Fire! Fire! Fire in the engine room! All hands to fire stations!",n:"Покинуть помещение, закрыть дверь. Сообщить по тревоге. Взять SCBA. Не пользоваться лифтом."},
+{cl:"#1E3A8A",t:"🚢 Abandon ship",e:"Abandon ship! All hands to muster stations! Put on your immersion suits now!",n:"Взять immersion suit, идти на мастер-станцию. Ждать команды. Прыгать только по приказу."},
+{cl:"#0C4A6E",t:"❄️ Hypothermia",e:"This person shows signs of hypothermia. We need immediate medical assistance.",n:"Симптомы: дрожь → спутанность сознания → потеря координации. Снять мокрую одежду, согреть медленно."},
+{cl:"#7C3AED",t:"🧊 Frostbite",e:"I have frostbite on my fingers and ears. I need first aid immediately.",n:"Побеление/онемение кожи. Не растирать снегом! Согревать в тёплой воде 37–39°C."},
+{cl:"#065F46",t:"🆘 Mayday Call",e:"Mayday Mayday Mayday. This is VESSEL NAME. Position LAT LON. NATURE OF DISTRESS. NUMBER persons on board. Over.",n:"Передавать на CH 16 VHF. Повторять до ответа. Активировать EPIRB. Записать время."},
+{cl:"#374151",t:"🧊 Iceberg warning",e:"Iceberg detected on the starboard bow at two miles. Reduce speed immediately!",n:"90% айсберга под водой! Немедленно сообщить на мостик. Держать дистанцию 2+ мили."},
+{cl:"#5B21B6",t:"📻 Pan-Pan Call",e:"Pan-Pan Pan-Pan Pan-Pan. All stations. This is VESSEL. Urgency situation. Position LAT LON. Over.",n:"Срочный сигнал — угроза жизни, но не немедленная. Медицинская помощь и т.д."},
+{cl:"#047857",t:"💊 Medical emergency",e:"We have a medical emergency on board. We require medical advice on channel 16.",n:"Связаться с TMAS (Telemedical Assistance Service). Частоту уточнить у капитана."},
+{cl:"#9B1C1C",t:"📡 EPIRB activation",e:"EPIRB activated at UTC time. Our position is being transmitted to MRCC.",n:"Активируется автоматически при погружении. Передаёт координаты в MRCC. Не выключать!"}
+];
+
+const CK={
+morning:[
+{t:"Проверить оборудование: весы, ихтиометр, бланки данных CCAMLR",g:"Оборудование"},
+{t:"Узнать у капитана план промысла: районы, количество постановок",g:"Планирование"},
+{t:"Записать координаты и метеоусловия в начале вахты",g:"Данные"},
+{t:"Проверить статус BED (Bird Exclusion Device) — исправен?",g:"CM 25-02"},
+{t:"Убедиться, что tori lines готовы к использованию",g:"CM 25-02"},
+{t:"Проверить immersion suit — где хранится, твой размер?",g:"Безопасность"},
+{t:"Записать начало вахты: время UTC, позиция, имя вахтенного офицера",g:"Отчёт"},
+{t:"Уточнить: ночная или дневная постановка яруса?",g:"CM 25-02"}
+],
+day:[
+{t:"При каждой постановке: время, позиция, крючки, наживка, меры защиты птиц",g:"Каждая постановка"},
+{t:"При каждой выборке: время, позиция, глубина, улов по видам",g:"Каждая выборка"},
+{t:"Биологическое опробование: измерить, взвесить, отолиты",g:"Биовыборка"},
+{t:"Фиксировать ЛЮБОЙ прилов птиц: вид, живая/мёртвая, время, постановка №",g:"CM 25-02"},
+{t:"Фиксировать ЛЮБОЙ прилов млекопитающих: вид, состояние, освобождено?",g:"CM 25-03"},
+{t:"Записывать все выбросы: вид, вес, причина",g:"Данные"},
+{t:"Фиксировать изменения метеоусловий и ледовой обстановки",g:"Данные"},
+{t:"При нарушении: немедленно записать, уведомить капитана",g:"⚠️ Нарушение"}
+],
+evening:[
+{t:"Заполнить суточный отчёт CCAMLR (Daily Report) до 00:00 UTC",g:"⏰ Дедлайн!"},
+{t:"Подписать отчёт у капитана — получить его подпись",g:"Документы"},
+{t:"Занести данные биовыборки в официальные формы CCAMLR",g:"Данные"},
+{t:"Проверить и сохранить отолиты — правильная маркировка",g:"Образцы"},
+{t:"Записать итог дня: постановки, улов, прилов птиц, нарушения",g:"Итог"},
+{t:"Зарядить батареи оборудования на ночь",g:"Оборудование"},
+{t:"Проверить запас бланков данных на следующий день",g:"Оборудование"},
+{t:"Сохранить все файлы данных на резервный носитель",g:"Данные"}
+],
+pre:[
+{t:"Скачать CCAMLR Scientific Observer Manual (Finfish 2025) с ccamlr.org",g:"Обязательно!"},
+{t:"Скачать Conservation Measures 2025/26 с ccamlr.org",g:"Обязательно!"},
+{t:"Получить официальные бланки данных CCAMLR (Data Forms)",g:"Документы"},
+{t:"Скачать Field Guide — Fishes of the Ross Sea Region",g:"Определитель"},
+{t:"Скачать Seabird ID Guide для Южного Индийского океана",g:"Определитель"},
+{t:"Получить контакт технического координатора своей программы",g:"Контакты"},
+{t:"Пройти CCAMLR Self-Training Quiz (скачать с ccamlr.org)",g:"Тест"},
+{t:"Проверить immersion suit вашего размера на борту",g:"Безопасность"},
+{t:"Узнать расположение мастер-станции и аварийного выхода",g:"Безопасность"},
+{t:"Уточнить частоту TMAS (медицинская помощь по радио)",g:"Безопасность"},
+{t:"Сохранить контакты: CCAMLR Secretariat, MRCC, Техкоординатор",g:"Контакты"},
+{t:"Пройти инструктаж по безопасности у капитана в первый день",g:"Безопасность"}
+]};
+
+const DIALOGUES={
+morning:{
+  title:"🌅 Утренний брифинг с капитаном",
+  color:"#0E6BA8",
+  desc:"Каждое утро наблюдатель встречается с капитаном для получения плана на день.",
+  lines:[
+    {who:"you",text:"Good morning, Captain. My name is [NAME], I am the CCAMLR scientific observer on board."},
+    {who:"them",label:"Капитан",text:"Good morning, Observer. Welcome aboard. How can I help you?"},
+    {who:"you",text:"Thank you. Could you please tell me the fishing plan for today? How many sets are planned?"},
+    {who:"them",label:"Капитан",text:"We plan three sets today, starting at 06:00 UTC. The first set will be in Subarea 48.3."},
+    {who:"you",text:"Understood. What is our current position and what is the weather forecast?"},
+    {who:"them",label:"Капитан",text:"We are at 54°30'S, 037°15'W. Wind force 4, sea state 3. Conditions are suitable for fishing."},
+    {who:"you",text:"Thank you, Captain. I will be on deck during all sets. Please ensure the BED is deployed."},
+    {who:"them",label:"Капитан",text:"Of course. The crew has been briefed on bird mitigation measures."},
+  ]
+},
+inspection:{
+  title:"🔍 Инспекция логбука",
+  color:"#5B21B6",
+  desc:"Наблюдатель имеет право в любое время проверить промысловый журнал.",
+  lines:[
+    {who:"you",text:"Excuse me, Captain. May I see the logbook for the last 24 hours, please?"},
+    {who:"them",label:"Капитан",text:"Of course, Observer. Here it is."},
+    {who:"you",text:"Thank you. I notice that the catch weight recorded here is 2,450 kg. Is that the gutted weight or round weight?"},
+    {who:"them",label:"Капитан",text:"That is the gutted weight, as required."},
+    {who:"you",text:"I see. And the depth of the last haul — it says 800 meters. Could you confirm that?"},
+    {who:"them",label:"Капитан",text:"Yes, the haul was between 750 and 850 meters depth."},
+    {who:"you",text:"Thank you. Everything appears to be in order. I will note this in my daily report. Please sign here."},
+    {who:"them",label:"Капитан",text:"Of course. Is there anything else you need?"},
+    {who:"you",text:"No, that is all for now. Thank you for your cooperation."},
+  ]
+},
+violation:{
+  title:"⚠️ Фиксация нарушения CM 25-02",
+  color:"#9B1C1C",
+  desc:"Наблюдатель фиксирует нарушение — птица попала в прилов без BED.",
+  lines:[
+    {who:"you",text:"Captain, I need to report a potential non-compliance with Conservation Measure 25-02."},
+    {who:"them",label:"Капитан",text:"What do you mean? What happened?"},
+    {who:"you",text:"During haul number 3, I observed a black-browed albatross caught on the longline. The BED was not deployed during that haul."},
+    {who:"them",label:"Капитан",text:"I see. The crew forgot to deploy it. It will not happen again."},
+    {who:"you",text:"I understand, Captain. However, I am required to document this. The bird was alive and was released. I will note the time as 14:35 UTC and the position."},
+    {who:"them",label:"Капитан",text:"Yes, that is correct."},
+    {who:"you",text:"I will include this in my daily report and submit it to CCAMLR. Could you please sign the incident record?"},
+    {who:"them",label:"Капитан",text:"I acknowledge the incident. I will sign."},
+    {who:"you",text:"Thank you. Please ensure the BED is deployed during all future hauls. This is a requirement under CM 25-02."},
+  ]
+},
+vhf:{
+  title:"📻 VHF связь — стандартные диалоги",
+  color:"#374151",
+  desc:"Стандартные фразы для радиосвязи на канале 16 (VHF).",
+  lines:[
+    {who:"you",text:"[VESSEL NAME], this is [YOUR VESSEL], observer on board. Please switch to working channel 6. Over."},
+    {who:"them",label:"Другое судно",text:"[YOUR VESSEL], this is [VESSEL NAME]. Switching to channel 6. Over."},
+    {who:"you",text:"[VESSEL NAME], what is your current position and catch weight? Over."},
+    {who:"them",label:"Другое судно",text:"Our position is 53°45'S, 040°20'W. Total catch today is approximately 1,800 kilograms. Over."},
+    {who:"you",text:"Roger. Thank you. Have you had any seabird interactions today? Over."},
+    {who:"them",label:"Другое судно",text:"Negative. No seabird interactions during today's operations. Over."},
+    {who:"you",text:"Understood. Please maintain bird mitigation measures at all times. Out."},
+    {who:"them",label:"Другое судно",text:"Wilco. Out."},
+  ]
+},
+emergency:{
+  title:"🆘 Аварийная ситуация — Man Overboard",
+  color:"#9B1C1C",
+  desc:"Критическая ситуация — человек за бортом. Эти фразы нужно знать НАИЗУСТЬ.",
+  lines:[
+    {who:"you",text:"MAN OVERBOARD! MAN OVERBOARD! Port side! I can see the person in the water!"},
+    {who:"them",label:"Мостик",text:"Man overboard! Reducing speed! Sending life ring! All hands on deck!"},
+    {who:"you",text:"I am keeping the person in sight! They are approximately 50 meters off the port stern!"},
+    {who:"them",label:"Мостик",text:"Roger! Life ring deployed! Rescue team to port side!"},
+    {who:"you",text:"The person is conscious and moving! They are wearing a life jacket!"},
+    {who:"them",label:"Мостик",text:"Understood. Rescue boat being deployed. Estimated recovery time 5 minutes."},
+    {who:"you",text:"Person still in sight. Position approximately 30 meters. They are waving."},
+    {who:"them",label:"Мостик",text:"Rescue boat launched. Stand by. All crew stand by for recovery."},
+  ]
+}};
+
+const TIPS=[
+"🎯 Начни с алфавита NATO — Alpha, Bravo, Charlie. Это основа радиосвязи на борту!",
+"📖 Скачай CCAMLR Observer Manual 2025 с ccamlr.org — это твоя главная книга.",
+"🐟 Patagonian toothfish — главный вид. Учи: gutted weight, fork length, gonad stage, otolith.",
+"⏰ Все времена на борту — UTC! Никогда не записывай местное время в отчёт CCAMLR.",
+"🦅 BED (Bird Exclusion Device) обязателен при каждой выборке яруса по CM 25-02!",
+"🧊 В воде -2°C без immersion suit — потеря сознания за 5–10 минут. Носи ВСЕГДА.",
+"📋 Суточный отчёт CCAMLR должен быть готов до 00:00 UTC каждого дня!",
+"🎣 Set — постановка яруса, Haul — выборка. Два ключевых термина для отчётов!",
+"🦭 Любое взаимодействие с морскими млекопитающими — немедленно в отчёт CM 25-03!",
+"📻 Канал вызова VHF — CH 16. Аварийный сигнал: Mayday Mayday Mayday!",
+"🔬 Отолиты клыкача — снимать с КАЖДОЙ рыбы! Обязательно по CM 41-09.",
+"🌊 Координаты CCAMLR: широта — Южная S, долгота — Запад W или Восток E.",
+"📊 CPUE (Catch Per Unit Effort) — ключевой показатель эффективности промысла.",
+"❄️ Pack ice — паковый лёд. При льдах снизить скорость и усилить вахту.",
+"🏥 Узнай контакт TMAS (медицинская помощь по радио) в первый день на борту!"
+];
+
+// ═══════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════
+let ST=JSON.parse(localStorage.getItem("cam3")||"{}");
+ST=Object.assign({lrn:[],qc:0,qt:0,ch:{},ti:0,fc:"all",fk:[],fu:[]},ST);
+function sv(){localStorage.setItem("cam3",JSON.stringify(ST));}
+
+// ═══════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════
+function go(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".nb").forEach(b=>b.classList.remove("active"));
+  document.getElementById("p-"+id).classList.add("active");
+  document.querySelectorAll(".nb").forEach(b=>{if(b.getAttribute("onclick")?.includes("'"+id+"'"))b.classList.add("active");});
+  if(id==="vocab")rv();
+  if(id==="fc")ifc();
+  if(id==="quiz")rqh();
+  if(id==="practice")rpt("morning");
+  if(id==="sp")rsp("fish");
+  if(id==="rep")rr("daily");
+  if(id==="safe")rsafe();
+  if(id==="chk")rch2("morning");
+  if(id==="prog")rprog();
+}
+
+// ═══════════════════════════════════════════════
+// HOME
+// ═══════════════════════════════════════════════
+function ucd(){
+  const d=new Date("2026-10-01T00:00:00Z")-new Date();
+  if(d<=0){document.getElementById("cd").textContent="🚢 Время отправки!";return;}
+  const dy=Math.floor(d/86400000),h=Math.floor((d%86400000)/3600000),m=Math.floor((d%3600000)/60000);
+  const el=document.getElementById("cd");
+  el.textContent=dy+"д "+h+"ч "+m+"м";
+  el.className=dy<30?"timer timer-danger":dy<60?"timer timer-warn":"timer";
+}
+function ntip(){
+  ST.ti=(ST.ti+1)%TIPS.length;sv();
+  document.getElementById("tip").textContent=TIPS[ST.ti];
+}
+function ih(){
+  ucd();setInterval(ucd,60000);
+  document.getElementById("tip").textContent=TIPS[ST.ti||0];
+  const p=Math.round(ST.lrn.length/V.length*100);
+  document.getElementById("hp").style.width=p+"%";
+  document.getElementById("hl").textContent=ST.lrn.length+" / "+V.length+" слов изучено";
+}
+
+// ═══════════════════════════════════════════════
+// VOCABULARY
+// ═══════════════════════════════════════════════
+let vcf="all";
+function rvf(){
+  document.getElementById("vf").innerHTML=Object.entries(CAT).map(([k,v])=>
+    `<button class="fb ${vcf===k?"active":""}" onclick="svf('${k}')">${v}</button>`).join("");
+}
+function svf(c){vcf=c;rv();}
+function rv(){
+  rvf();
+  const q=(document.querySelector(".vs")?.value||"").toLowerCase();
+  const f=V.filter(w=>(vcf==="all"||w.c===vcf)&&(!q||(w.e+w.r+w.p+w.x).toLowerCase().includes(q)));
+  document.getElementById("vc").textContent=f.length+" слов";
+  document.getElementById("vb").innerHTML=f.map((w,i)=>{
+    const cl=CC[w.c]||"#555";
+    const catName=CAT[w.c]?.replace(/[🚢🐟📋💬🌊🆘📻]/g,"").trim();
+    return`<tr>
+      <td style="color:var(--muted);font-size:.75rem">${i+1}</td>
+      <td><strong style="color:${cl}">${w.e}</strong><span class="vtg" style="background:${cl}18;color:${cl}">${catName}</span></td>
+      <td class="vph">${w.p}</td>
+      <td style="font-weight:600">${w.r}</td>
+      <td style="font-size:.79rem;color:var(--muted);font-style:italic">${w.x}</td>
+      <td><button class="spk" onclick="spk('${w.e.replace(/'/g,"\\'")}')">🔊</button></td>
+    </tr>`;
+  }).join("");
+}
+function fv(){rv();}
+
+// ═══════════════════════════════════════════════
+// FLASHCARDS
+// ═══════════════════════════════════════════════
+let fc2=[],fi=0;
+function ifc(){
+  const cat=ST.fc||"all";
+  fc2=cat==="all"?[...V]:V.filter(w=>w.c===cat);
+  fi=0;rff();uc();
+}
+function rff(){
+  document.getElementById("ff").innerHTML=Object.entries(CAT).map(([k,v])=>
+    `<button class="fb ${(ST.fc||"all")===k?"active":""}" onclick="sfc('${k}')">${v}</button>`).join("");
+}
+function sfc(c){ST.fc=c;sv();ifc();}
+function uc(){
+  if(!fc2.length)return;
+  const w=fc2[fi];
+  document.getElementById("fcat").textContent=(CAT[w.c]||"").replace(/[🚢🐟📋💬🌊🆘📻]/g,"").trim();
+  document.getElementById("fw").textContent=w.e;
+  document.getElementById("fph").textContent=w.p;
+  document.getElementById("ftr").textContent=w.r;
+  document.getElementById("fex").textContent='"'+w.x+'"';
+  document.getElementById("fp").textContent="Карточка "+(fi+1)+" из "+fc2.length;
+  document.getElementById("fcard").classList.remove("flipped");
+  const kn=ST.fk?.length||0,un=ST.fu?.length||0;
+  document.getElementById("fst").innerHTML=`
+    <div style="display:flex;gap:16px;justify-content:center;font-size:.82rem;color:var(--muted);flex-wrap:wrap">
+      <span>✅ Знаю: <strong style="color:var(--green)">${kn}</strong></span>
+      <span>❌ Не знаю: <strong style="color:var(--red)">${un}</strong></span>
+      <span>📖 Осталось: <strong>${fc2.length-fi-1}</strong></span>
+    </div>
+    <div style="margin-top:10px">
+      <div class="pb"><div class="pb-f" style="width:${Math.round(fi/fc2.length*100)}%"></div></div>
+    </div>`;
+}
+function flip(){document.getElementById("fcard").classList.toggle("flipped");}
+function nxt(){fi=(fi+1)%fc2.length;uc();}
+function prev(){fi=(fi-1+fc2.length)%fc2.length;uc();}
+function shuf(){fc2.sort(()=>Math.random()-.5);fi=0;uc();}
+function rfc(){ST.fk=[];ST.fu=[];sv();ifc();}
+function mark(ok){
+  const w=fc2[fi];
+  if(ok){if(!ST.lrn.includes(w.e))ST.lrn.push(w.e);ST.fk=ST.fk||[];if(!ST.fk.includes(w.e))ST.fk.push(w.e);}
+  else{ST.fu=ST.fu||[];if(!ST.fu.includes(w.e))ST.fu.push(w.e);}
+  sv();nxt();
+}
+function spkc(){if(fc2[fi])spk(fc2[fi].e);}
+
+// ═══════════════════════════════════════════════
+// SPEECH
+// ═══════════════════════════════════════════════
+function spk(t){
+  if(!window.speechSynthesis)return;
+  const u=new SpeechSynthesisUtterance(t);
+  u.lang="en-GB";u.rate=0.82;u.pitch=1;
+  window.speechSynthesis.cancel();window.speechSynthesis.speak(u);
+}
+
+// ═══════════════════════════════════════════════
+// QUIZ
+// ═══════════════════════════════════════════════
+let qq=[],qc=0,qs=0,qa2=false;
+function rqh(){
+  const p=ST.qt?Math.round(ST.qc/ST.qt*100):0;
+  document.getElementById("qa").innerHTML=`
+    <div class="card tc" style="padding:36px">
+      <div style="font-size:2rem;margin-bottom:12px">🧠</div>
+      <div class="ct">Выбери тему теста выше и нажми кнопку</div>
+      <div class="cs" style="margin-top:6px">10 вопросов на тему. Генерируются случайно из базы слов.</div>
+      ${ST.qt?`<div style="margin-top:14px;font-size:.86rem;color:var(--muted)">Всего ответов: ${ST.qt} | Правильных: ${ST.qc} (${p}%)</div>`:""}
+    </div>`;
+}
+function sq(cat,btn){
+  document.querySelectorAll("#qt .tb").forEach(b=>b.classList.remove("active"));
+  if(btn)btn.classList.add("active");
+  const pool=cat==="all"?V:V.filter(w=>w.c===cat);
+  if(pool.length<4){document.getElementById("qa").innerHTML="<div class='card'>Недостаточно слов в этой теме</div>";return;}
+  qq=sf([...pool]).slice(0,Math.min(10,pool.length));
+  qc=0;qs=0;qa2=false;rq();
+}
+function sf(a){return a.sort(()=>Math.random()-.5);}
+function rq(){
+  if(qc>=qq.length){rqr();return;}
+  const q=qq[qc];
+  const opts=sf([q,...sf(V.filter(w=>w.e!==q.e)).slice(0,3)]);
+  document.getElementById("qa").innerHTML=`
+    <div class="qq">
+      <div style="color:var(--muted);font-size:.8rem;margin-bottom:7px;font-weight:600">Вопрос ${qc+1} из ${qq.length} · Счёт: ${qs}/${qc}</div>
+      <div class="pb" style="margin-bottom:16px"><div class="pb-f" style="width:${qc/qq.length*100}%"></div></div>
+      <div class="qqt">Что означает слово:<br><strong style="color:var(--ocean);font-size:1.3rem">"${q.e}"</strong><br>
+        <span style="font-size:.88rem;color:var(--muted);font-style:italic;font-weight:400">${q.p}</span>
+        <button class="spk" style="margin-left:8px" onclick="spk('${q.e.replace(/'/g,"\\'")}')">🔊</button>
+      </div>
+      <div class="qopts">${opts.map(o=>`<button class="qo" onclick="ca(this,'${o.e.replace(/'/g,"\\'")}','${q.e.replace(/'/g,"\\'")}','${o.r.replace(/'/g,"\\'")}','${q.r.replace(/'/g,"\\'")}')">
+        ${o.r}</button>`).join("")}</div>
+      <div id="qfb"></div>
+    </div>`;
+}
+function ca(btn,sel,cor,sR,cR){
+  if(qa2)return;qa2=true;
+  document.querySelectorAll(".qo").forEach(b=>b.classList.add("dis"));
+  const ok=sel===cor;btn.classList.add(ok?"ok":"bad");
+  if(!ok)document.querySelectorAll(".qo").forEach(b=>{if(b.textContent.trim()===cR)b.classList.add("ok");});
+  if(ok)qs++;
+  ST.qt=(ST.qt||0)+1;
+  if(ok){ST.qc=(ST.qc||0)+1;if(!ST.lrn.includes(cor))ST.lrn.push(cor);}
+  sv();
+  document.getElementById("qfb").innerHTML=`
+    <div class="qf ${ok?"ok":"bad"}">${ok?"✅ Правильно!":"❌ Неверно. Правильный ответ: <strong>"+cR+"</strong>"}
+      <span style="font-size:.82rem;display:block;margin-top:4px;opacity:.8;font-style:italic">${qq[qc].x}</span>
+    </div>
+    <div style="text-align:right;margin-top:10px">
+      <button class="btn bp bsm" onclick="nq()">Следующий вопрос →</button>
+    </div>`;
+}
+function nq(){qc++;qa2=false;rq();}
+function rqr(){
+  const p=Math.round(qs/qq.length*100);
+  const em=p>=80?"🏆":p>=60?"👍":"📚";
+  const msg=p>=80?"Отличный результат! Ты готов к работе!":p>=60?"Хорошо! Продолжай практиковаться.":"Повтори материал и попробуй снова.";
+  document.getElementById("qa").innerHTML=`
+    <div class="card tc" style="padding:40px">
+      <div style="font-size:3rem;margin-bottom:8px">${em}</div>
+      <div style="font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:var(--ocean)">${qs}/${qq.length}</div>
+      <div style="font-size:1.1rem;font-weight:700;margin:6px 0">${p}% правильных ответов</div>
+      <div style="color:var(--muted);font-size:.9rem;margin-bottom:22px">${msg}</div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn bp" onclick="sq('all',null)">🔄 Ещё раз</button>
+        <button class="btn bo" onclick="go('fc')">🃏 Учить карточки</button>
+      </div>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════
+// PRACTICE DIALOGUES
+// ═══════════════════════════════════════════════
+function spt(t,btn){
+  document.querySelectorAll("#p-practice .tb").forEach(b=>b.classList.remove("active"));
+  if(btn)btn.classList.add("active");
+  rpt(t);
+}
+function rpt(t){
+  const d=DIALOGUES[t];if(!d)return;
+  const a=document.getElementById("pa2");
+  a.innerHTML=`
+    <div class="scenario">
+      <div class="sc-hdr" style="background:${d.color}">${d.title}</div>
+      <div class="sc-body">
+        <div class="cs" style="margin-bottom:16px;font-size:.9rem">${d.desc}</div>
+        <div class="dialogue">
+          ${d.lines.map(l=>`
+            <div>
+              <div class="msg-label" style="text-align:${l.who==='you'?'right':'left'};color:${l.who==='you'?d.color:'var(--muted)'}">${l.who==='you'?'ВЫ (Наблюдатель)':(l.label||'Собеседник')}</div>
+              <div class="msg ${l.who}" style="${l.who==='you'?'background:'+d.color:''}">
+                ${l.text}
+                <button class="spk" style="background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.3);margin-left:6px;vertical-align:middle;font-size:.75rem;width:22px;height:22px" onclick="spk('${l.text.replace(/'/g,"\\'").replace(/"/g,"&quot;")}')">🔊</button>
+              </div>
+            </div>`).join("")}
+        </div>
+        <div style="margin-top:18px;padding:14px;background:var(--snow);border-radius:var(--radius-sm);border:1px solid var(--border)">
+          <div class="section-label">💡 Ключевые фразы этого диалога</div>
+          <div style="display:flex;gap:7px;flex-wrap:wrap">
+            ${d.lines.filter(l=>l.who==='you').map(l=>`<span class="chip" onclick="spk('${l.text.replace(/'/g,"\\'")}')" style="cursor:pointer">${l.text.substring(0,40)}${l.text.length>40?'...':''}</span>`).join("")}
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════
+// SPECIES
+// ═══════════════════════════════════════════════
+let curSpecies=null;
+function sst(t,btn){
+  document.querySelectorAll("#p-sp .tb").forEach(b=>b.classList.remove("active"));
+  if(btn)btn.classList.add("active");
+  rsp(t);
+}
+function rsp(t){
+  document.getElementById("spg").innerHTML=(SP[t]||[]).map((s,i)=>`
+    <div class="sp-card" onclick="openmod(${JSON.stringify(t)},${i})">
+      <div class="sp-img" style="background-image:url('${s.img}')"></div>
+      <div class="sp-overlay"></div>
+      <div class="sp-content">
+        <div class="sp-tag" style="background:${s.cl};color:#fff">${s.tag}</div>
+        <div class="sp-name">${s.n}</div>
+        <div class="sp-latin">${s.l}</div>
+        <div class="sp-obs">${s.o.substring(0,80)}...</div>
+      </div>
+    </div>`).join("");
+}
+function openmod(type,idx){
+  const s=SP[type][idx];
+  document.getElementById("smi").style.backgroundImage=`url('${s.img}')`;
+  document.getElementById("smb").innerHTML=`
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+      <div>
+        <div class="sp-tag" style="background:${s.cl};color:#fff;margin-bottom:8px">${s.tag}</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;margin-bottom:4px">${s.n}</div>
+        <div style="color:var(--muted);font-style:italic;font-size:.85rem;margin-bottom:4px">${s.l}</div>
+        <div style="font-size:.85rem;font-weight:600;color:var(--ocean)">${s.r}</div>
+      </div>
+      <button class="spk" onclick="spk('${s.n.replace(/'/g,"\\'")}')">🔊</button>
+    </div>
+    <p style="font-size:.88rem;line-height:1.65;color:var(--muted);margin-bottom:14px">${s.d}</p>
+    <div style="background:${s.cl}15;border-left:3px solid ${s.cl};border-radius:var(--radius-sm);padding:12px;font-size:.86rem;font-weight:600;color:${s.cl};line-height:1.5">${s.o}</div>
+    <div style="margin-top:16px;display:flex;gap:8px">
+      <button class="btn bo bsm" onclick="clsmod()">Закрыть</button>
+    </div>`;
+  document.getElementById("spmod").classList.add("open");
+}
+function clsmod(){document.getElementById("spmod").classList.remove("open");}
+
+// ═══════════════════════════════════════════════
+// REPORTS
+// ═══════════════════════════════════════════════
+function srt(t,btn){
+  document.querySelectorAll("#p-rep .tb").forEach(b=>b.classList.remove("active"));
+  if(btn)btn.classList.add("active");
+  rr(t);
+}
+function gv(id){return document.getElementById(id)?.value||"[?]";}
+function rr(t){
+  const a=document.getElementById("ra");
+  if(t==="daily"){
+    a.innerHTML=`<div class="card"><div class="ct" style="margin-bottom:18px">📅 Генератор суточного отчёта CCAMLR</div>
+      <div class="rf2"><div class="grid g2">
+        <div class="fg"><label class="fl">Название судна</label><input class="fi" id="rv" placeholder="F/V VESSEL NAME"></div>
+        <div class="fg"><label class="fl">Флаг судна</label><input class="fi" id="rfl" placeholder="RUSSIA / NORWAY / etc."></div>
+        <div class="fg"><label class="fl">Имя наблюдателя</label><input class="fi" id="ro" placeholder="FULL NAME"></div>
+        <div class="fg"><label class="fl">Дата отчёта (UTC)</label><input class="fi" id="rd" type="date"></div>
+        <div class="fg"><label class="fl">Широта (S)</label><input class="fi" id="rlat" placeholder="54°32'S"></div>
+        <div class="fg"><label class="fl">Долгота (W/E)</label><input class="fi" id="rlon" placeholder="037°15'W"></div>
+        <div class="fg"><label class="fl">Суб-область CCAMLR</label><input class="fi" id="rsb" placeholder="48.3"></div>
+        <div class="fg"><label class="fl">Количество траленний / постановок</label><input class="fi" id="rh" type="number" placeholder="3"></div>
+        <div class="fg"><label class="fl">Общий улов, кг (gutted weight)</label><input class="fi" id="rc" type="number" placeholder="2450"></div>
+        <div class="fg"><label class="fl">Прилов птиц (количество)</label><input class="fi" id="rb" type="number" placeholder="0"></div>
+      </div>
+      <div class="fg"><label class="fl">Дополнительные наблюдения / нарушения / погода</label>
+        <textarea class="fi fta" id="rn" placeholder="No non-compliances observed. Weather: wind NW, force 4. Sea state 3..."></textarea></div>
+      <button class="btn bp" onclick="gr()">📋 Сгенерировать отчёт</button>
+      </div><div id="ro2" style="margin-top:18px"></div></div>`;
+  } else if(t==="viol"){
+    a.innerHTML=`<div class="card">
+      <div class="ct" style="margin-bottom:13px">⚠️ Протокол нарушения CCAMLR</div>
+      <div style="background:var(--red-l);border:1px solid var(--red);border-radius:var(--radius-sm);padding:14px;margin-bottom:18px;font-size:.88rem;line-height:1.6">
+        <strong style="color:var(--red)">⚠️ Важно:</strong> Наблюдатель SISO НЕ имеет полномочий принуждения. Только фиксация и документирование. Никогда не применяй физическую силу.
+      </div>
+      <div class="rf2"><div class="grid g2">
+        <div class="fg"><label class="fl">CM номер (нарушение)</label><input class="fi" id="vcm" placeholder="CM 25-02"></div>
+        <div class="fg"><label class="fl">Время нарушения (UTC)</label><input class="fi" id="vt" placeholder="14:35 UTC"></div>
+        <div class="fg"><label class="fl">Постановка / выборка №</label><input class="fi" id="vh" placeholder="Haul No. 3"></div>
+        <div class="fg"><label class="fl">Позиция (координаты)</label><input class="fi" id="vp" placeholder="54°32'S, 037°15'W"></div>
+      </div>
+      <div class="fg"><label class="fl">Подробное описание нарушения (на английском)</label>
+        <textarea class="fi fta" id="vd" placeholder="During Haul No. 3, the Bird Exclusion Device (BED) was not deployed..."></textarea></div>
+      <div class="fg"><label class="fl">Реакция капитана</label>
+        <select class="fi" id="vc2">
+          <option>acknowledged and corrected the situation</option>
+          <option>acknowledged but did not correct the situation</option>
+          <option>refused to acknowledge the non-compliance</option>
+        </select></div>
+      <div class="fg"><label class="fl">Фото / видео задокументированы?</label>
+        <select class="fi" id="vph"><option>YES — photographic evidence collected</option><option>NO — no evidence collected</option></select></div>
+      <button class="btn bd" onclick="gv2()">⚠️ Сгенерировать протокол</button>
+      </div><div id="vo" style="margin-top:18px"></div></div>`;
+  } else {
+    const templates=[
+      ["Заголовок суточного отчёта","CCAMLR Scientific Observer Daily Report — Date: [DD/MM/YYYY], Time: [HH:MM UTC]"],
+      ["Постановка яруса","Set No. [N] commenced at [HH:MM UTC], position [DD°MM'S, DDD°MM'W/E], total hooks: [NUMBER], bait: [squid/fish], depth: [MIN]-[MAX] m."],
+      ["Выборка яруса","Haul No. [N] completed at [HH:MM UTC]. Hooks retrieved: [NUMBER]. Total catch: [KG] kg toothfish, [KG] kg other species."],
+      ["Прилов птицы (живая)","SEABIRD INTERACTION: [SPECIES], Set/Haul No. [N], [HH:MM UTC], position [LAT/LON]. Bird released alive. BED deployed: [YES/NO]. Tori lines: [YES/NO]."],
+      ["Прилов птицы (мёртвая)","SEABIRD MORTALITY: [SPECIES], Haul No. [N], [HH:MM UTC]. Wing span: [CM] cm. Weight: [G] g. Bird retained for biological analysis."],
+      ["Нарушение CM","NON-COMPLIANCE with CM [NUMBER]: at [HH:MM UTC], position [LAT/LON]. [DESCRIPTION OF VIOLATION]. Captain [NAME] informed at [HH:MM UTC]."],
+      ["Биологическое опробование","Biological sampling: Type [I/II/III] measurements. [N] fish sampled. Fork length range: [MIN]-[MAX] cm. Otoliths: [N] pairs collected."],
+      ["Подписи","Observer: _________________________ Date: [DD/MM/YYYY]    Captain: _________________________ Date: [DD/MM/YYYY]"],
+    ];
+    a.innerHTML=`<div class="card"><div class="ct" style="margin-bottom:16px">📝 Шаблоны фраз — скопируй и заполни []</div>
+      ${templates.map(([s,p])=>`<div style="margin-bottom:13px;padding:13px;background:var(--snow);border-radius:var(--radius-sm);border-left:3px solid var(--ocean)">
+        <div style="font-weight:700;font-size:.8rem;color:var(--ocean);margin-bottom:5px;letter-spacing:.2px">${s}</div>
+        <div style="font-family:'Courier New',monospace;font-size:.85rem;line-height:1.6;color:var(--text)">${p}</div>
+        <button class="btn bo bsm" style="margin-top:8px" onclick="cp('${p.replace(/'/g,"\\'").replace(/"/g,"&quot;")}')">📋 Копировать</button>
+      </div>`).join("")}
+    </div>`;
+  }
+}
+function cp(t){navigator.clipboard?.writeText(t).then(()=>alert("Скопировано!")).catch(()=>{});}
+function gr(){
+  const t=`CCAMLR SCIENTIFIC OBSERVER DAILY REPORT\n${"═".repeat(50)}\nVessel: ${gv("rv")} | Flag: ${gv("rfl")}\nObserver: ${gv("ro")}\nDate: ${gv("rd")} | Subarea: ${gv("rsb")}\nPosition at 00:00 UTC: ${gv("rlat")}, ${gv("rlon")}\n\nFISHING OPERATIONS:\nHauls / Sets completed: ${gv("rh")}\nTotal catch weight (gutted): ${gv("rc")} kg\nSeabird interactions: ${gv("rb")}\n\nADDITIONAL OBSERVATIONS:\n${gv("rn")}\n\nObserver signature: _______________________  Date: ${gv("rd")}\nCaptain's signature: ______________________  Date: ${gv("rd")}\n${"═".repeat(50)}`;
+  document.getElementById("ro2").innerHTML=`<div class="ro2">${t}</div>
+    <div style="margin-top:10px;display:flex;gap:8px">
+      <button class="btn bo bsm" onclick="cp('${t.replace(/\n/g,"\\n").replace(/'/g,"\\'")}')">📋 Копировать</button>
+      <button class="btn bo bsm" onclick="window.print()">🖨️ Распечатать</button>
+    </div>`;
+}
+function gv2(){
+  const t=`NON-COMPLIANCE RECORD — CCAMLR\n${"═".repeat(50)}\nCM Violated: ${gv("vcm")}\nTime: ${gv("vt")} UTC | Set/Haul: ${gv("vh")}\nPosition: ${gv("vp")}\n\nDESCRIPTION OF NON-COMPLIANCE:\n${gv("vd")}\n\nCaptain's response: ${gv("vc2")}\nEvidence: ${gv("vph")}\n\nThis incident will be included in the official observer report and transmitted to the CCAMLR Secretariat and Flag State.\n\nObserver signature: _______________________\nCaptain's signature (if obtained): ________\n${"═".repeat(50)}`;
+  document.getElementById("vo").innerHTML=`<div class="ro2" style="border-color:var(--red)">${t}</div>
+    <div style="margin-top:10px">
+      <button class="btn bo bsm" onclick="cp('${t.replace(/\n/g,"\\n").replace(/'/g,"\\'")}')">📋 Копировать</button>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════
+// SAFETY
+// ═══════════════════════════════════════════════
+function rsafe(){
+  document.getElementById("sg").innerHTML=SAFE.map(s=>`
+    <div class="sac" style="border-color:${s.cl}">
+      <div class="sat2" style="color:${s.cl}">${s.t}</div>
+      <div class="sae" onclick="spk('${s.e.replace(/'/g,"\\'")}')">🔊 ${s.e}</div>
+      <div class="san">${s.n}</div>
+    </div>`).join("");
+}
+
+// ═══════════════════════════════════════════════
+// CHECKLIST
+// ═══════════════════════════════════════════════
+let cct="morning";
+function sct(t,btn){
+  document.querySelectorAll("#p-chk .tb").forEach(b=>b.classList.remove("active"));
+  if(btn)btn.classList.add("active");
+  cct=t;rch2(t);
+}
+function rch2(t){
+  cct=t;
+  const items=CK[t]||[];
+  const sv2=ST.ch[t]||{};
+  const done=Object.values(sv2).filter(Boolean).length;
+  document.getElementById("ca").innerHTML=`
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <div style="font-weight:700">${items.length} пунктов</div>
+        <div style="font-size:.82rem;color:${done===items.length?'var(--green)':'var(--muted)'}">
+          ${done===items.length?'✅ Все выполнено!':'Выполнено: '+done+' / '+items.length}
+        </div>
+      </div>
+      <div class="pb" style="margin-bottom:16px"><div class="pb-f" style="width:${Math.round(done/items.length*100)}%"></div></div>
+      ${items.map((item,i)=>{
+        const ch=sv2[i]||false;
+        return`<div class="chi">
+          <div class="chb ${ch?"on":""}" onclick="tch('${t}',${i})">${ch?"✓":""}</div>
+          <div>
+            <div class="ctag">${item.g}</div>
+            <div class="cht2 ${ch?"done":""}">${item.t}</div>
+          </div>
+        </div>`;
+      }).join("")}
+    </div>`;
+}
+function tch(t,i){
+  if(!ST.ch[t])ST.ch[t]={};
+  ST.ch[t][i]=!ST.ch[t][i];sv();rch2(t);
+}
+function rch(){ST.ch[cct]={};sv();rch2(cct);}
+
+// ═══════════════════════════════════════════════
+// PROGRESS
+// ═══════════════════════════════════════════════
+function rprog(){
+  document.getElementById("pw").textContent=ST.lrn?.length||0;
+  const p=ST.qt?Math.round(ST.qc/ST.qt*100):0;
+  document.getElementById("pq").textContent=p+"%";
+  const cats=Object.entries(CAT).filter(([k])=>k!=="all");
+  document.getElementById("tp").innerHTML=cats.map(([k,v])=>{
+    const tot=V.filter(w=>w.c===k).length;
+    const lrn=V.filter(w=>w.c===k&&(ST.lrn||[]).includes(w.e)).length;
+    const pct=tot?Math.round(lrn/tot*100):0;
+    return`<div style="margin-bottom:13px">
+      <div style="display:flex;justify-content:space-between;font-size:.83rem;margin-bottom:4px;font-weight:600">
+        <span>${v}</span>
+        <span style="color:${pct===100?'var(--green)':'var(--muted)'}">${pct===100?'✅ ':''} ${lrn}/${tot} (${pct}%)</span>
+      </div>
+      <div class="pb"><div class="pb-f" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join("");
+  const achs=[
+    {i:"🌊",n:"Первые шаги",d:"Изучи 10 слов",ok:(ST.lrn?.length||0)>=10},
+    {i:"📖",n:"Студент",d:"Изучи 50 слов",ok:(ST.lrn?.length||0)>=50},
+    {i:"🎓",n:"Знаток",d:"Изучи 100 слов",ok:(ST.lrn?.length||0)>=100},
+    {i:"🏆",n:"Эксперт",d:"Изучи все слова",ok:(ST.lrn?.length||0)>=V.length},
+    {i:"🧠",n:"Тест пройден",d:"Пройди первый тест",ok:(ST.qt||0)>0},
+    {i:"⭐",n:"Отличник",d:"80%+ правильных в тесте",ok:p>=80},
+    {i:"🐟",n:"CCAMLR знаток",d:"Изучи все термины CCAMLR",ok:V.filter(w=>w.c==="ccamlr"&&(ST.lrn||[]).includes(w.e)).length>=V.filter(w=>w.c==="ccamlr").length},
+    {i:"📻",n:"Радист",d:"Изучи NATO алфавит",ok:V.filter(w=>w.c==="nato"&&(ST.lrn||[]).includes(w.e)).length>=V.filter(w=>w.c==="nato").length},
+    {i:"🆘",n:"Безопасник",d:"Изучи аварийные фразы",ok:V.filter(w=>w.c==="safety"&&(ST.lrn||[]).includes(w.e)).length>=V.filter(w=>w.c==="safety").length},
+    {i:"💬",n:"Дипломат",d:"Изучи все фразы общения",ok:V.filter(w=>w.c==="comm"&&(ST.lrn||[]).includes(w.e)).length>=V.filter(w=>w.c==="comm").length},
+    {i:"🚢",n:"Моряк",d:"Изучи термины судна",ok:V.filter(w=>w.c==="vessel"&&(ST.lrn||[]).includes(w.e)).length>=V.filter(w=>w.c==="vessel").length},
+    {i:"🧊",n:"Покоритель Антарктики",d:"Изучи всё + 80%+ в тесте!",ok:(ST.lrn?.length||0)>=V.length&&p>=80},
+  ];
+  const ul=achs.filter(a=>a.ok).length;
+  document.getElementById("pa").textContent=ul;
+  document.getElementById("ag").innerHTML=achs.map(a=>`
+    <div class="ach ${a.ok?"":"ach-l"}">
+      <div class="ai2">${a.i}</div>
+      <div>
+        <div style="font-weight:700;font-size:.87rem">${a.n}</div>
+        <div style="font-size:.76rem;color:var(--muted)">${a.d}</div>
+        ${a.ok?`<div style="font-size:.72rem;color:var(--green);font-weight:700;margin-top:2px">✅ Получено!</div>`:""}
+      </div>
+    </div>`).join("");
+}
+function rp(){
+  if(confirm("Сбросить весь прогресс?"))
+  {ST={lrn:[],qc:0,qt:0,ch:{},ti:0,fc:"all",fk:[],fu:[]};sv();rprog();}
+}
+
+// ═══════════════════════════════════════════════
+// THEME & EXPORT
+// ═══════════════════════════════════════════════
+function thm(){
+  const t=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
+  document.documentElement.setAttribute("data-theme",t);
+  localStorage.setItem("cam-th",t);
+}
+function exp(){
+  const blob=new Blob([JSON.stringify(ST,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="ccamlr-progress.json";a.click();
+}
+
+// ═══════════════════════════════════════════════
+// PWA
+// ═══════════════════════════════════════════════
+setTimeout(function(){
+  const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isStandalone=window.navigator.standalone;
+  const dismissed=localStorage.getItem("pwd");
+  if(isIOS&&!isStandalone&&!dismissed){
+    const b=document.getElementById("pwa-b");
+    b.style.display="flex";
+  }
+},3500);
+
+// ═══════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════
+const savedTheme=localStorage.getItem("cam-th")||"light";
+document.documentElement.setAttribute("data-theme",savedTheme);
+ih();
+rv();
+rsafe();
+rsp("fish");
+rch2("morning");
+rqh();
+rprog();
+rr("daily");
+rpt("morning");
+</script>
+</body>
+</html>
